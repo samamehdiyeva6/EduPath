@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath AZ - Scholarships</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .page-header { text-align: center; padding: 4rem 1rem 2rem; }
+        .page-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .page-subtitle { color: var(--text-light); }
+        .content-section { max-width: 1000px; margin: 0 auto; padding: 2rem 5%; }
+        .scholarship-card { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; transition: 0.3s; }
+        .scholarship-card:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.05); transform: translateY(-3px);}
+        .sch-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; color: var(--primary); }
+        .sch-info { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+        .sch-info-item { display: flex; align-items: center; gap: 0.75rem; font-size: 0.95rem; }
+        .sch-info-icon { color: var(--secondary); }
+        .btn-apply { background: linear-gradient(90deg, var(--primary), var(--secondary)); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="icon">🎓</span>
+            <span class="brand-name">EduPath AZ</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="universities.html">Universities</a>
+            <a href="scholarships.html" class="active">Scholarships</a>
+            <a href="erasmus.html">Erasmus</a>
+            <a href="about.html">About</a>
+        </nav>
+        <div class="nav-actions">
+            <div class="lang-selector">
+                <i class="fas fa-globe"></i> AZ <i class="fas fa-chevron-down text-xs"></i>
+            </div>
+            <button class="btn-signin">Sign In</button>
+            <div class="user-avatar">
+                <img src="https://ui-avatars.com/api/?name=User&background=6331fc&color=fff" alt="Avatar">
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1 class="page-title">Scholarships</h1>
+            <p class="page-subtitle">Discover financial aid opportunities for your studies.</p>
+        </section>
+
+        <section class="content-section">
+            <div class="scholarship-card">
+                <h3 class="sch-title">DAAD Scholarship Programs</h3>
+                <div class="sch-info">
+                    <div class="sch-info-item"><i class="fas fa-map-marker-alt sch-info-icon"></i> Germany</div>
+                    <div class="sch-info-item"><i class="fas fa-graduation-cap sch-info-icon"></i> Master's, PhD</div>
+                    <div class="sch-info-item"><i class="fas fa-money-bill-wave sch-info-icon"></i> Fully Funded (Monthly Stipend)</div>
+                    <div class="sch-info-item"><i class="fas fa-calendar-alt sch-info-icon"></i> Deadline: Oct 15, 2024</div>
+                </div>
+                <p style="margin-bottom:1.5rem; color:var(--text-light);">The DAAD offers various scholarship programs to international students wanting to study in Germany at all academic levels.</p>
+                <button class="btn-apply">View Details</button>
+            </div>
+
+            <div class="scholarship-card">
+                <h3 class="sch-title">Government Scholarship Program (HTP)</h3>
+                <div class="sch-info">
+                    <div class="sch-info-item"><i class="fas fa-map-marker-alt sch-info-icon"></i> Various Countries</div>
+                    <div class="sch-info-item"><i class="fas fa-graduation-cap sch-info-icon"></i> Bachelor, Master, PhD</div>
+                    <div class="sch-info-item"><i class="fas fa-money-bill-wave sch-info-icon"></i> Tuition + Living Expenses</div>
+                    <div class="sch-info-item"><i class="fas fa-calendar-alt sch-info-icon"></i> Deadline: May 30, 2024</div>
+                </div>
+                <p style="margin-bottom:1.5rem; color:var(--text-light);">State Program for studying abroad for citizens of the Republic of Azerbaijan.</p>
+                <button class="btn-apply">View Details</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

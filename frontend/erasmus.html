@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath AZ - Erasmus+</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .page-header { background: #f3efff; padding: 5rem 1rem; text-align: center; border-bottom: 1px solid var(--border-color); }
+        .page-title { font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: 1rem; }
+        .content-section { max-width: 1000px; margin: 3rem auto; padding: 0 5%; line-height: 1.8; }
+        .info-box { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; }
+        .info-box h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-dark); }
+        .steps { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+        .step { display: flex; gap: 1rem; }
+        .step-num { width: 40px; height: 40px; background: var(--secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;}
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="icon">🎓</span>
+            <span class="brand-name">EduPath AZ</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="universities.html">Universities</a>
+            <a href="scholarships.html">Scholarships</a>
+            <a href="erasmus.html" class="active">Erasmus</a>
+            <a href="about.html">About</a>
+        </nav>
+        <div class="nav-actions">
+            <div class="lang-selector">
+                <i class="fas fa-globe"></i> AZ <i class="fas fa-chevron-down text-xs"></i>
+            </div>
+            <button class="btn-signin">Sign In</button>
+            <div class="user-avatar">
+                <img src="https://ui-avatars.com/api/?name=User&background=6331fc&color=fff" alt="Avatar">
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1 class="page-title">Erasmus+ Exchange</h1>
+            <p>Study in Europe for a semester or full year with Erasmus+ grants.</p>
+        </section>
+
+        <section class="content-section">
+            <div class="info-box">
+                <h3>Niyə Erasmus+ ?</h3>
+                <p>Erasmus+ tələbələrə xaricdə bir və ya iki semestr oxumaq şansı verən Avropa Birliyi proqramıdır. Siz başqa bir mədəniyyətlə tanış olacaq, yeni dil öyrənəcək və beynəlxalq əlaqələr quracaqsınız. Təhsil haqqı ödənilir və aylıq təqaüd verilir.</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Necə Müraciət Etməli?</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <div>
+                            <strong>Öz universitetinizin Beynəlxalq Əlaqələr şöbəsinə yaxınlaşın.</strong>
+                            <p class="text-sm text-light">Mövcud partner universitetləri öyrənin.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <div>
+                            <strong>İngilis dili səviyyənizi təsdiqləyin.</strong>
+                            <p class="text-sm text-light">Çox vaxt universitet daxili imtahan və ya IELTS tələb olunur.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <div>
+                            <strong>GPA (Ortalama) göstəricinizi yüksək tutun.</strong>
+                            <p class="text-sm text-light">Müraciət üçün çox vaxt minimum 80+ tələb olunur.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
