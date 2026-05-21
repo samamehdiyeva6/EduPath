@@ -3,84 +3,170 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduPath AZ - Erasmus+</title>
+    <title>EduPath AZ | Erasmus+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        .page-header { background: #f3efff; padding: 5rem 1rem; text-align: center; border-bottom: 1px solid var(--border-color); }
-        .page-title { font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: 1rem; }
-        .content-section { max-width: 1000px; margin: 3rem auto; padding: 0 5%; line-height: 1.8; }
-        .info-box { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; }
-        .info-box h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-dark); }
-        .steps { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
-        .step { display: flex; gap: 1rem; }
-        .step-num { width: 40px; height: 40px; background: var(--secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;}
-    </style>
 </head>
 <body>
-    <header class="navbar">
-        <div class="logo">
-            <span class="icon">🎓</span>
-            <span class="brand-name">EduPath AZ</span>
-        </div>
-        <nav class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="universities.html">Universities</a>
-            <a href="scholarships.html">Scholarships</a>
-            <a href="erasmus.html" class="active">Erasmus</a>
-            <a href="about.html">About</a>
-        </nav>
-        <div class="nav-actions">
-            <div class="lang-selector">
-                <i class="fas fa-globe"></i> AZ <i class="fas fa-chevron-down text-xs"></i>
-            </div>
-            <button class="btn-signin">Sign In</button>
-            <div class="user-avatar">
-                <img src="https://ui-avatars.com/api/?name=User&background=6331fc&color=fff" alt="Avatar">
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <section class="page-header">
-            <h1 class="page-title">Erasmus+ Exchange</h1>
-            <p>Study in Europe for a semester or full year with Erasmus+ grants.</p>
-        </section>
-
-        <section class="content-section">
-            <div class="info-box">
-                <h3>Niyə Erasmus+ ?</h3>
-                <p>Erasmus+ tələbələrə xaricdə bir və ya iki semestr oxumaq şansı verən Avropa Birliyi proqramıdır. Siz başqa bir mədəniyyətlə tanış olacaq, yeni dil öyrənəcək və beynəlxalq əlaqələr quracaqsınız. Təhsil haqqı ödənilir və aylıq təqaüd verilir.</p>
-            </div>
-
-            <div class="info-box">
-                <h3>Necə Müraciət Etməli?</h3>
-                <div class="steps">
-                    <div class="step">
-                        <div class="step-num">1</div>
-                        <div>
-                            <strong>Öz universitetinizin Beynəlxalq Əlaqələr şöbəsinə yaxınlaşın.</strong>
-                            <p class="text-sm text-light">Mövcud partner universitetləri öyrənin.</p>
-                        </div>
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="container">
+                <div class="navbar panel">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <span class="brand-name">EduPath AZ</span>
+                    </a>
+                    <button class="mobile-toggle" type="button" data-mobile-toggle aria-label="Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="nav-center">
+                        <nav class="nav-links">
+                            <a href="index" data-i18n="nav_home">Home</a>
+                            <a href="universities" data-i18n="nav_universities">Universities</a>
+                            <a href="scholarships" data-i18n="nav_scholarships">Scholarships</a>
+                            <a class="active" href="erasmus" data-i18n="nav_erasmus">Erasmus</a>
+                            <a href="about" data-i18n="nav_about">About</a>
+                        </nav>
                     </div>
-                    <div class="step">
-                        <div class="step-num">2</div>
-                        <div>
-                            <strong>İngilis dili səviyyənizi təsdiqləyin.</strong>
-                            <p class="text-sm text-light">Çox vaxt universitet daxili imtahan və ya IELTS tələb olunur.</p>
+                    <div class="nav-actions">
+                        <div class="lang-selector" id="lang-switcher">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>AZ</span>
+                            <i class="fa-solid fa-chevron-down fa-xs"></i>
+                            <div class="lang-dropdown">
+                                <div onclick="i18n.setLanguage('az')">AZ</div>
+                                <div onclick="i18n.setLanguage('en')">EN</div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="step">
-                        <div class="step-num">3</div>
-                        <div>
-                            <strong>GPA (Ortalama) göstəricinizi yüksək tutun.</strong>
-                            <p class="text-sm text-light">Müraciət üçün çox vaxt minimum 80+ tələb olunur.</p>
-                        </div>
+                        <div class="nav-divider"></div>
+                        <a class="btn btn-light btn-md" href="login" data-i18n="nav_signin">Sign In / Up</a>
+                        <a class="avatar" href="assistant">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="User">
+                        </a>
                     </div>
                 </div>
             </div>
-        </section>
-    </main>
+        </header>
+
+        <main class="section">
+            <div class="container">
+                <div class="page-head">
+                    <div>
+                        <div class="eyebrow" data-i18n="erasmus_eyebrow"><i class="fa-solid fa-bolt"></i> Exchange Opportunities</div>
+                        <h1 class="page-title" data-i18n="erasmus_title">Erasmus+ imkanları</h1>
+                        <p data-i18n="erasmus_desc">Semestr və ya illik mübadilə proqramları üçün addım-addım yol xəritəsi.</p>
+                    </div>
+                    <a class="btn btn-primary btn-lg" href="assistant" data-i18n="check_match_btn">Profilimi yoxla</a>
+                </div>
+
+                <div class="service-grid">
+                    <article class="service-card panel">
+                        <div class="service-icon"><i class="fa-solid fa-1"></i></div>
+                        <h3 data-i18n="erasmus_step1_title">Partner universitetləri seç</h3>
+                        <div class="label">Step 01</div>
+                        <p data-i18n="erasmus_step1_desc">Öz universitetinin beynəlxalq əlaqələr ofisindən mövcud partner siyahısını götür və uyğun proqramları qısalt.</p>
+                    </article>
+
+                    <article class="service-card panel">
+                        <div class="service-icon"><i class="fa-solid fa-2"></i></div>
+                        <h3 data-i18n="erasmus_step2_title">Akademik profilini hazırla</h3>
+                        <div class="label">Step 02</div>
+                        <p data-i18n="erasmus_step2_desc">GPA, motivasiya məktubu, CV və dil sertifikatı kimi sənədləri əvvəlcədən bir paket halında hazır saxla.</p>
+                    </article>
+
+                    <article class="service-card panel">
+                        <div class="service-icon"><i class="fa-solid fa-3"></i></div>
+                        <h3 data-i18n="erasmus_step3_title">Maliyyə və yaşayış planı qur</h3>
+                        <div class="label">Step 03</div>
+                        <p data-i18n="erasmus_step3_desc">Grant məbləğini, yataqxana seçimlərini və sığorta xərclərini əvvəlcədən hesablayaraq sürprizlərin qarşısını al.</p>
+                    </article>
+                </div>
+
+                <section class="section">
+                    <div class="section-head">
+                        <div>
+                            <h2 data-i18n="erasmus_real_partners">Real partnyorluqlar</h2>
+                            <p data-i18n="erasmus_partners_title" style="font-size: 1.2rem; color: var(--text-soft); margin-top: 8px;">Universitetlər üzrə Erasmus+ tərəfdaşlıqları</p>
+                        </div>
+                    </div>
+                    <div class="program-grid" data-erasmus-grid>
+                        <article class="program-card panel loading-card">
+                            <div class="service-icon"><i class="fa-solid fa-spinner"></i></div>
+                            <h3 data-i18n="loading">Yüklənir...</h3>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="promo-banner panel">
+                        <div class="promo-copy">
+                            <span class="new-badge">AI Planner</span>
+                            <h2 data-i18n="erasmus_planner_title">Erasmus müraciətini check-list ilə idarə et</h2>
+                            <p data-i18n="erasmus_planner_desc">EduBot sənə universitet seçimi, sənəd sıralaması və deadline planlamasını bir axında təqdim edir.</p>
+                            <div class="promo-actions">
+                                <a class="btn btn-light btn-lg" href="assistant" data-i18n="create_checklist">Check-list yarat</a>
+                                <a class="btn btn-soft btn-lg" href="universities" data-i18n="sample_program">Nümunə proqram gör</a>
+                            </div>
+                        </div>
+                        <div class="promo-chat">
+                            <div class="chat-widget">
+                                <div class="chat-widget-head">
+                                    <div class="badge"><i class="fa-solid fa-clipboard-check"></i></div>
+                                    <div>
+                                        <strong>Erasmus Plan</strong>
+                                        <div class="muted">3 addım qalıb</div>
+                                    </div>
+                                </div>
+                                <div class="chat-bubble bot">Dil sertifikatını əlavə et, sonra motivasiya məktubunu yüklə. Müraciət üçün bütün əsas sənədlər tamamlanacaq.</div>
+                                <div class="chat-bubble user">Mənə deadline-ları aylara görə düz.</div>
+                                <div class="chat-widget-input">
+                                    <span>Tapşırıq əlavə et...</span>
+                                    <button class="btn btn-primary send-btn" type="button"><i class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="brand">
+                            <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <span class="brand-name">EduPath AZ</span>
+                        </div>
+                        <p class="muted" data-i18n="footer_tagline">AI ilə xaricdə təhsil yolunu asanlaşdırırıq.</p>
+                    </div>
+                    <div class="footer-nav">
+                        <h4 data-i18n="footer_quick_links">Sürətli Keçidlər</h4>
+                        <a href="universities" data-i18n="nav_universities">Universities</a>
+                        <a href="scholarships" data-i18n="nav_scholarships">Scholarships</a>
+                        <a href="erasmus" data-i18n="nav_erasmus">Erasmus</a>
+                    </div>
+                    <div class="footer-contact">
+                        <h4 data-i18n="footer_contact">Əlaqə</h4>
+                        <p>info@edupath.az</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p class="muted">&copy; 2026 EduPath AZ. <span data-i18n="footer_rights">Bütün hüquqlar qorunur.</span></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

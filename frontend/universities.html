@@ -3,115 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduPath AZ - Universities</title>
+    <title>EduPath AZ | Proqramlar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        .page-header { text-align: center; padding: 4rem 1rem 2rem; }
-        .page-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
-        .page-subtitle { color: var(--text-light); }
-        .content-section { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
-        /* Placeholder for layout */
-        .university-layout { display: flex; gap: 2rem; }
-        .sidebar { width: 280px; flex-shrink: 0; background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); }
-        .main-list { flex: 1; display: flex; flex-direction: column; gap: 1.5rem; }
-        .uni-card { display: flex; background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; gap: 1.5rem; align-items: center;}
-        .uni-img { width: 100px; height: 100px; background: #eee; border-radius: 8px; flex-shrink: 0; display:flex; align-items:center; justify-content:center; color: var(--text-light);}
-        .uni-details { flex: 1; }
-        .uni-name { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
-        .uni-meta { display: flex; gap: 1rem; color: var(--text-light); font-size: 0.85rem; margin-bottom: 0.5rem; }
-        .btn-view { background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 6px; border: none; font-weight: 500; cursor: pointer; }
-    </style>
 </head>
 <body>
-    <header class="navbar">
-        <div class="logo">
-            <span class="icon">🎓</span>
-            <span class="brand-name">EduPath AZ</span>
-        </div>
-        <nav class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="universities.html" class="active">Universities</a>
-            <a href="scholarships.html">Scholarships</a>
-            <a href="erasmus.html">Erasmus</a>
-            <a href="about.html">About</a>
-        </nav>
-        <div class="nav-actions">
-            <div class="lang-selector">
-                <i class="fas fa-globe"></i> AZ <i class="fas fa-chevron-down text-xs"></i>
-            </div>
-            <button class="btn-signin">Sign In</button>
-            <div class="user-avatar">
-                <img src="https://ui-avatars.com/api/?name=User&background=6331fc&color=fff" alt="Avatar">
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <section class="page-header">
-            <h1 class="page-title">Universities</h1>
-            <p class="page-subtitle">Find the best university for your academic journey.</p>
-        </section>
-
-        <section class="content-section">
-            <div class="university-layout">
-                <aside class="sidebar">
-                    <h3>Filters</h3>
-                    <div style="margin-top:1rem;">
-                        <input type="text" placeholder="Search..." style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:6px; margin-bottom:1rem;">
-                        <p style="font-weight:500; margin-bottom:0.5rem;">Country</p>
-                        <div style="display:flex; flex-direction:column; gap:0.5rem;">
-                            <label><input type="checkbox"> Germany</label>
-                            <label><input type="checkbox"> Italy</label>
-                            <label><input type="checkbox"> Poland</label>
-                        </div>
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="container">
+                <div class="navbar panel">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <span class="brand-name">EduPath AZ</span>
+                    </a>
+                    <button class="mobile-toggle" type="button" data-mobile-toggle aria-label="Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="nav-center">
+                        <nav class="nav-links">
+                            <a href="index" data-i18n="nav_home">Home</a>
+                            <a class="active" href="universities" data-i18n="nav_universities">Universities</a>
+                            <a href="scholarships" data-i18n="nav_scholarships">Scholarships</a>
+                            <a href="erasmus" data-i18n="nav_erasmus">Erasmus</a>
+                            <a href="about" data-i18n="nav_about">About</a>
+                        </nav>
                     </div>
-                </aside>
-                <div class="main-list">
-                    <!-- Sample Card 1 -->
-                    <div class="uni-card">
-                        <div class="uni-img"><i class="fas fa-university fa-2x"></i></div>
-                        <div class="uni-details">
-                            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                                <div>
-                                    <h3 class="uni-name">Technical University of Munich</h3>
-                                    <div class="uni-meta">
-                                        <span><i class="fas fa-map-marker-alt"></i> Munich, Germany</span>
-                                        <span><i class="fas fa-graduation-cap"></i> Master's</span>
-                                    </div>
-                                    <p class="text-sm">Informatics (M.Sc.)</p>
-                                </div>
-                                <div style="text-align:right;">
-                                    <div class="badge-success" style="display:inline-block; margin-bottom:0.5rem;">94% Match</div><br>
-                                    <button class="btn-view">Ətraflı bax</button>
-                                </div>
+                    <div class="nav-actions">
+                        <div class="lang-selector" id="lang-switcher">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>AZ</span>
+                            <i class="fa-solid fa-chevron-down fa-xs"></i>
+                            <div class="lang-dropdown">
+                                <div onclick="i18n.setLanguage('az')">AZ</div>
+                                <div onclick="i18n.setLanguage('en')">EN</div>
                             </div>
                         </div>
-                    </div>
-                     <!-- Sample Card 2 -->
-                     <div class="uni-card">
-                        <div class="uni-img"><i class="fas fa-university fa-2x"></i></div>
-                        <div class="uni-details">
-                            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                                <div>
-                                    <h3 class="uni-name">Sapienza University of Rome</h3>
-                                    <div class="uni-meta">
-                                        <span><i class="fas fa-map-marker-alt"></i> Rome, Italy</span>
-                                        <span><i class="fas fa-graduation-cap"></i> Master's</span>
-                                    </div>
-                                    <p class="text-sm">Artificial Intelligence and Robotics</p>
-                                </div>
-                                <div style="text-align:right;">
-                                    <div class="badge-success" style="display:inline-block; margin-bottom:0.5rem;">88% Match</div><br>
-                                    <button class="btn-view">Ətraflı bax</button>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="nav-divider"></div>
+                        <a class="btn btn-light btn-md" href="login" data-i18n="nav_signin">Sign In / Up</a>
+                        <a class="avatar" href="assistant">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="User">
+                        </a>
                     </div>
                 </div>
             </div>
-        </section>
-    </main>
+        </header>
+
+        <main class="section">
+            <div class="container page-layout">
+                <aside class="filter-panel panel">
+                    <div class="filter-head">
+                        <h2 class="filter-title" data-i18n="filter_title">Filtrlər</h2>
+                        <a class="helper-link" href="#" data-clear-filters data-i18n="filter_clear">Təmizlə</a>
+                    </div>
+
+                    <div class="search-field">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Universitet və ya şəhər..." data-program-search data-i18n="search_uni_placeholder">
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-row-title">
+                            <span data-i18n="filter_countries">Ölkələr</span>
+                            <i class="fa-solid fa-chevron-down fa-xs"></i>
+                        </div>
+                        <div class="check-list">
+                            <label><input type="checkbox" value="Germany" data-country-filter> <span data-i18n="country_germany">Almaniya</span></label>
+                            <label><input type="checkbox" value="Italy" data-country-filter> <span data-i18n="country_italy">İtaliya</span></label>
+                            <label><input type="checkbox" value="Poland" data-country-filter> <span data-i18n="country_poland">Polşa</span></label>
+                            <label><input type="checkbox" value="Hungary" data-country-filter> <span data-i18n="country_hungary">Macarıstan</span></label>
+                            <label><input type="checkbox" value="Estonia" data-country-filter> <span data-i18n="country_estonia">Estoniya</span></label>
+                            <label><input type="checkbox" value="Lithuania" data-country-filter> <span data-i18n="country_lithuania">Litva</span></label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-row-title">
+                            <span data-i18n="filter_degree">Təhsil səviyyəsi</span>
+                            <i class="fa-solid fa-chevron-down fa-xs"></i>
+                        </div>
+                        <div class="check-list">
+                            <label><input type="checkbox" value="Bakalavr" data-degree-filter> <span data-i18n="degree_bachelor">Bakalavr</span></label>
+                            <label><input type="checkbox" value="Magistr" data-degree-filter> <span data-i18n="degree_master">Magistr</span></label>
+                            <label><input type="checkbox" value="PhD" data-degree-filter> <span data-i18n="degree_phd">PhD</span></label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 data-i18n="filter_price">İllik ödəniş (EUR)</h4>
+                        <div class="price-range">
+                            <input type="range" min="0" max="6000" step="500" value="2000" data-range-output="fee-output" data-fee-filter>
+                            <div class="range-values">
+                                <span>0 EUR</span>
+                                <span id="fee-output">2,000 EUR</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-row-title">
+                            <span data-i18n="filter_ielts">IELTS səviyyəsi</span>
+                            <i class="fa-solid fa-chevron-down fa-xs"></i>
+                        </div>
+                        <div class="check-list">
+                            <label><input type="checkbox"> 5.5+</label>
+                            <label><input type="checkbox"> 6.0+</label>
+                            <label><input type="checkbox"> 6.5+</label>
+                            <label><input type="checkbox"> 7.0+</label>
+                        </div>
+                    </div>
+                </aside>
+
+                <section>
+                    <div class="list-topbar">
+                        <div>
+                            <h1 class="page-title" data-i18n="page_programs">Proqramlar</h1>
+                            <p data-i18n="results_found">Sənin üçün <span class="result-count" data-program-count>0</span> uyğun proqram tapıldı</p>
+                        </div>
+                        <div class="sort-pills" data-sort-pills>
+                            <button class="pill-button active" type="button" data-i18n="sort_match">Match Score</button>
+                            <button class="pill-button" type="button" data-i18n="sort_price">Qiymət</button>
+                            <button class="pill-button" type="button" data-i18n="sort_deadline">Deadline</button>
+                        </div>
+                    </div>
+
+                    <div class="summary-card panel">
+                        <div class="summary-icon"><i class="fa-solid fa-sparkles"></i></div>
+                        <div class="summary-copy">
+                            <h3><span data-i18n="ai_summary_title">Süni İntellekt Xülasəsi</span> <span class="premium-badge">Premium AI</span></h3>
+                            <p data-program-summary><em>"..."</em></p>
+                        </div>
+                        <div>
+                            <a class="btn btn-primary btn-lg" href="assistant.html" data-i18n="ai_chat_link">AI ilə danış <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="program-grid" data-program-grid>
+                        <article class="program-card panel loading-card">
+                            <div class="service-icon"><i class="fa-solid fa-spinner"></i></div>
+                            <h3 data-i18n="loading">Yüklənir...</h3>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="brand">
+                            <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <span class="brand-name">EduPath AZ</span>
+                        </div>
+                        <p class="muted" data-i18n="footer_tagline">AI ilə xaricdə təhsil yolunu asanlaşdırırıq.</p>
+                    </div>
+                    <div class="footer-nav">
+                        <h4 data-i18n="footer_quick_links">Sürətli Keçidlər</h4>
+                        <a href="universities" data-i18n="nav_universities">Universities</a>
+                        <a href="scholarships" data-i18n="nav_scholarships">Scholarships</a>
+                        <a href="erasmus" data-i18n="nav_erasmus">Erasmus</a>
+                    </div>
+                    <div class="footer-contact">
+                        <h4 data-i18n="footer_contact">Əlaqə</h4>
+                        <p>info@edupath.az</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p class="muted">&copy; 2026 EduPath AZ. <span data-i18n="footer_rights">Bütün hüquqlar qorunur.</span></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+{
+  "name": "edupath-az",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EduPath AZ backend and frontend integration",
+  "scripts": {
+    "start": "node backend/app.js",
+    "fastapi": "python3 backend/main.py"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^17.4.2"
+  }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath AZ | Qeydiyyat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card" style="max-width: 600px;">
+            <div class="auth-header">
+                <a class="brand" href="index">
+                    <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <span class="brand-name">EduPath AZ</span>
+                </a>
+                <h1 class="auth-title" data-i18n="register_title">Qeydiyyat</h1>
+                <p class="auth-subtitle">AI analiz üçün akademik profilinizi yaradın.</p>
+            </div>
+
+            <form class="auth-form" id="register-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="email">Email</label>
+                        <input type="email" id="email" class="form-input" placeholder="mail@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="password">Şifrə</label>
+                        <input type="password" id="password" class="form-input" placeholder="••••••••" minlength="6" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="profile_gpa">GPA</label>
+                        <input type="number" id="gpa" step="0.01" min="0" max="100" class="form-input" placeholder="məs. 92" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="profile_lang">Dil Sertifikatı</label>
+                        <input type="text" id="language" class="form-input" placeholder="məs. IELTS 7.5" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="profile_field">İxtisas</label>
+                    <input type="text" id="field" class="form-input" placeholder="məs. Kompüter Elmləri" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="profile_countries">Hədəf Ölkələr</label>
+                    <input type="text" id="targetCountries" class="form-input" placeholder="məs. Almaniya, İtaliya">
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="profile_budget">Maksimum Büdcə (EUR)</label>
+                    <input type="text" id="budget" class="form-input" placeholder="məs. 5000">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-xl">
+                    <span data-i18n="register_btn">Qeydiyyatdan Keç</span>
+                    <i class="fa-solid fa-user-plus"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>
+                    <span data-i18n="have_account">Hesabınız var?</span>
+                    <a href="login" data-i18n="login_link">Giriş edin</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const payload = {
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                gpa: parseFloat(document.getElementById('gpa').value),
+                language: document.getElementById('language').value,
+                field: document.getElementById('field').value,
+                targetCountries: document.getElementById('targetCountries').value,
+                budget: document.getElementById('budget').value
+            };
+            
+            try {
+                const response = await fetch('/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (response.ok) {
+                    alert('Qeydiyyat uğurlu! İndi giriş edə bilərsiniz.');
+                    window.location.href = 'login';
+                } else {
+                    const err = await response.json();
+                    alert(err.detail || 'Qeydiyyat uğursuz oldu');
+                }
+            } catch (error) {
+                console.error('Register error:', error);
+                alert('Xəta baş verdi');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,671 @@
+{
+  "government_scholarships": [
+    {
+      "id": "gov-sch-001",
+      "source_type": "Dövlət Təqaüdü",
+      "program_name": "Chevening Scholarship",
+      "host_university": "Birləşmiş Krallıq üzrə uyğun magistr proqramları",
+      "local_university": "All",
+      "degree": "Magistr",
+      "field_of_study": "Bütün sahələr",
+      "requirements": {
+        "min_gpa": "Yoxdur",
+        "language": "Birbaşa minimum IELTS/TOEFL balı göstərilmir; seçilən universitetin dil tələbi ödənməlidir",
+        "other": "Azərbaycan daxil olmaqla uyğun ölkə vətəndaşı olmalıdır; bakalavrı bitirdikdən sonra ən azı 2800 saat iş təcrübəsi; magistr bitəndən sonra ölkəyə ən azı 2 il qayıtmaq öhdəliyi; 3 uyğun UK kursuna müraciət; 9 iyul 2026-dək ən azı 1 şərtsiz qəbul"
+      },
+      "financial_coverage": "Tam Təqaüdlü (təhsil haqqı, aylıq təqaüd, səyahət və əlavə müavinətlər)",
+      "deadline": "Müraciətlər hazırda bağlıdır; 2026 dövrü üçün əsas offer mərhələsi 9 iyul 2026",
+      "official_link": "https://www.chevening.org/resource-hub/guidance/eligibility/"
+    },
+    {
+      "id": "gov-sch-002",
+      "source_type": "Dövlət Təqaüdü",
+      "program_name": "DAAD Study Scholarships - Master Studies for All Academic Disciplines",
+      "host_university": "Almaniyada dövlət və ya dövlət tərəfindən tanınan universitetlər",
+      "local_university": "All",
+      "degree": "Magistr",
+      "field_of_study": "Memarlıq və incəsənət istisna olmaqla çoxsaylı sahələr",
+      "requirements": {
+        "min_gpa": "Rəsmi minimum GPA göstərilmir",
+        "language": "Tədris dilinə uyğun rəsmi sübut tələb olunur; alman dili üçün məsələn TestDaF/DSH, ingilis dili üçün məsələn IELTS/TOEFL/PTE",
+        "other": "Birinci ali dərəcə maliyyələşmə başlayana qədər tamamlanmalıdır; diplom adətən müraciət son tarixində 6 ildən köhnə olmamalıdır; Almaniya universitetinə qəbul ayrıca təmin edilməlidir; Almaniyada 15 aydan çox yaşamış şəxslər uyğun olmaya bilər"
+      },
+      "financial_coverage": "Aylıq 992 EUR, sığorta, yolpulu, illik 460 EUR təhsil yardımı, mümkün kirayə və ailə əlavələri; təhsil haqqı adətən ayrıca ödənilmir",
+      "deadline": "Müraciət tarixləri hər il ikinci rübdə yenilənir; adətən iyun-sentyabr aralığında",
+      "official_link": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200"
+    },
+    {
+      "id": "gov-sch-003",
+      "source_type": "Dövlət Təqaüdü",
+      "program_name": "Fulbright Foreign Student Program",
+      "host_university": "ABŞ universitetləri",
+      "local_university": "All",
+      "degree": "Magistr / PhD",
+      "field_of_study": "Tibb, stomatologiya, əczaçılıq və klinik tələbi olan sahələr istisna olmaqla əksər sahələr",
+      "requirements": {
+        "min_gpa": "Rəsmi minimum GPA göstərilmir; güclü akademik göstərici tələb olunur",
+        "language": "Tövsiyə olunan minimum: TOEFL PBT 550 / TOEFL iBT 79-80 / IELTS 6.5",
+        "other": "Müraciət edən ölkədə yaşayış; proqram başlananda ABŞ bakalavr ekvivalent dərəcə; ABŞ vətəndaşlığı olmamalıdır; əlavə şərtlər ölkəyə görə dəyişir və yerli ABŞ səfirliyi/komissiyası tərəfindən tətbiq olunur"
+      },
+      "financial_coverage": "Tam Təqaüdlü (maliyyə dəstəyi, J-1 viza sponsorluğu, health benefit plan, enrichment activities)",
+      "deadline": "Ölkəyə görə dəyişir; adətən yaz-yay müraciət dövrü",
+      "official_link": "https://foreign.fulbrightonline.org/apply"
+    },
+    {
+      "id": "gov-sch-004",
+      "source_type": "Dövlət Təqaüdü",
+      "program_name": "Türkiye Scholarships",
+      "host_university": "Türkiyə universitetləri",
+      "local_university": "All",
+      "degree": "Bakalavr / Magistr / PhD",
+      "field_of_study": "Mühəndislik / Sosial elmlər / Səhiyyə / Humanitar / Təbiət elmləri / İncəsənət",
+      "requirements": {
+        "min_gpa": "Bakalavr üçün 70%; magistr və PhD üçün 75%; tibb, stomatologiya və əczaçılıq üçün 90%",
+        "language": "Mərkəzi minimum IELTS/TOEFL balı səhifədə göstərilmir; proqram və universitet tələbi tətbiq oluna bilər",
+        "other": "Bakalavr üçün 21 yaşdan aşağı; magistr üçün 30 yaşdan aşağı; PhD üçün 35 yaşdan aşağı; Türkiyə vətəndaşları uyğun deyil; cari tədris ilinin sonuna qədər məzun olacaq namizədlər müraciət edə bilər"
+      },
+      "financial_coverage": "Tam Təqaüdlü (universitet yerləşdirməsi, təhsil haqqı, aylıq təqaüd, yataqxana, tibbi sığorta, bir dəfəlik uçuş və 1 illik türk dili hazırlığı)",
+      "deadline": "Ənənəvi əsas müraciət dövrü hər il 10 yanvar - 20 fevral",
+      "official_link": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms"
+    },
+    {
+      "id": "gov-sch-005",
+      "source_type": "Dövlət Təqaüdü",
+      "program_name": "Gənclərin xarici ölkələrin nüfuzlu ali təhsil müəssisələrində təhsil almalarına dair 2022-2028-ci illər üçün Dövlət Proqramı",
+      "host_university": "Dövlət Proqramının siyahısında olan və ya istisna qaydada top reytinqli xarici universitetlər",
+      "local_university": "All",
+      "degree": "Bakalavr / Magistr / PhD",
+      "field_of_study": "Prioritet ixtisas sahələri",
+      "requirements": {
+        "min_gpa": "GPA tələbi göstərilmir; bakalavr üçün DİM üzrə texniki və bənzər qruplarda minimum 400, digər sahələrdə minimum 550 bal",
+        "language": "Tədris dilini CEFR üzrə ən azı C1 səviyyəsində bildiyini təsdiq edən beynəlxalq sertifikat (məs: IELTS, TOEFL, TestDaF, DELF, JLPT, TOPIK və s.)",
+        "other": "Namizəd əvvəlcə uyğun xarici universitetdən qəbul almalıdır; dil/foundation kursları maliyyələşdirilmir; bəzi IB/A Level/AP və SAT/ACT nəticələri ilə DİM və ya dil sertifikatı istisnaları mümkündür"
+      },
+      "financial_coverage": "Tam Təqaüdlü (təhsil haqqı, viza və qeydiyyat, aylıq yaşayış, tibbi sığorta, beynəlxalq nəqliyyat, bank/plastik kart xərcləri)",
+      "deadline": "2026/2027 qəbulu üçün 15 aprel 2026 - 5 iyun 2026, saat 18:00",
+      "official_link": "https://dp.edu.az/az/faq"
+    }
+  ],
+  "erasmus_partnerships": [
+    {
+      "id": "erasmus-uni-001",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Sciences Po Lille, Fransa",
+      "local_university": "ADA Universiteti",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Siyasət / Beynəlxalq münasibətlər / Sosial elmlər / Biznes",
+      "requirements": {
+        "min_gpa": "Bakalavr üçün min 2.50 CGPA; magistr üçün min 3.00 CGPA",
+        "language": "Tərəfdaş universitetin tədris dilinə uyğun ingilis dili hazırlığı",
+        "other": "Bakalavr tələbəsi ən azı 60 kredit, magistr tələbəsi ən azı 18 kredit tamamlamalıdır; son semestrdə mübadilə olmaz; kredit transferi akademik məsləhətçi ilə əvvəlcədən razılaşdırılır"
+      },
+      "financial_coverage": "Adətən Erasmus+ qrantı və ya host müqaviləsinə əsasən təhsil haqqından azadolma; yaşayış dəstəyi proqramdan asılıdır",
+      "deadline": "Payız və ya Bahar semestri; daxili çağırışlar adətən semestrdən bir neçə ay əvvəl",
+      "official_link": "https://www.ada.edu.az/en/experience/exchange-programs"
+    },
+    {
+      "id": "erasmus-uni-002",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "University of Bologna, İtaliya",
+      "local_university": "ADA Universiteti",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Biznes / İT / İctimai siyasət / Humanitar",
+      "requirements": {
+        "min_gpa": "Bakalavr üçün min 2.50 CGPA; magistr üçün min 3.00 CGPA",
+        "language": "İngilis və ya qəbul edən universitetin tələb etdiyi dil",
+        "other": "Bakalavr üçün 60 kredit, magistr üçün 18 kredit tamamlanmalıdır; ADA-da son semestr mübadilə üçün uyğun deyil"
+      },
+      "financial_coverage": "Təhsil haqqından azadolma; qrant imkanları tərəfdaşlıq mexanizminə görə dəyişir",
+      "deadline": "Payız / Bahar",
+      "official_link": "https://www.ada.edu.az/en/experience/exchange-programs"
+    },
+    {
+      "id": "erasmus-uni-003",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Tallinn University of Technology, Estoniya",
+      "local_university": "ADA Universiteti",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Mühəndislik / İT / Biznes",
+      "requirements": {
+        "min_gpa": "Bakalavr üçün min 2.50 CGPA; magistr üçün min 3.00 CGPA",
+        "language": "İngilis dili ilə təhsil ala bilmək",
+        "other": "Kredit uyğunluğu və əvvəlcədən təsdiqlənmiş kurs planı tələb olunur"
+      },
+      "financial_coverage": "Təhsil haqqından azadolma; Erasmus+ və ya başqa mobilite dəstəyi mümkündür",
+      "deadline": "Payız / Bahar",
+      "official_link": "https://www.ada.edu.az/en/experience/exchange-programs"
+    },
+    {
+      "id": "erasmus-uni-004",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Kozminski University, Polşa",
+      "local_university": "ADA Universiteti",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Biznes / İdarəetmə / İqtisadiyyat",
+      "requirements": {
+        "min_gpa": "Bakalavr üçün min 2.50 CGPA; magistr üçün min 3.00 CGPA",
+        "language": "İngilis dili ilə tədrisə uyğun səviyyə",
+        "other": "Kredit transferi və proqram uyğunluğu əvvəlcədən təsdiqlənməlidir"
+      },
+      "financial_coverage": "Təhsil haqqından azadolma; qrant modelinə görə aylıq dəstək mümkündür",
+      "deadline": "Payız / Bahar",
+      "official_link": "https://www.ada.edu.az/en/experience/exchange-programs"
+    },
+    {
+      "id": "erasmus-uni-005",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "University of Lodz, Polşa",
+      "local_university": "UNEC",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "İqtisadiyyat / Biznes / Menecment",
+      "requirements": {
+        "min_gpa": "91+",
+        "language": "B2/C1 səviyyəsində ingilis dili; TOEFL, IELTS və ya fakültə tərəfindən tədris dili barədə arayış",
+        "other": "Transcript, CV, passport/ID, motivasiya məktubu; bir semestrlik seçim"
+      },
+      "financial_coverage": "Tam Təqaüdlü tipli Erasmus+ paket: təhsil haqqı yoxdur, səyahət və yaşayış dəstəyi, aylıq stipendiya",
+      "deadline": "Payız və Bahar semestri üzrə çağırışlar",
+      "official_link": "https://unec.edu.az/en/erasmus-proqrami/"
+    },
+    {
+      "id": "erasmus-uni-006",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "University of Montpellier, Fransa",
+      "local_university": "UNEC",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "İqtisadiyyat / Biznes / Menecment",
+      "requirements": {
+        "min_gpa": "91+",
+        "language": "B2/C1 ingilis və ya tələb olunan tədris dili",
+        "other": "CV, transcript, passport/ID, motivasiya məktubu"
+      },
+      "financial_coverage": "Təhsil haqqı yoxdur; aylıq stipendiya və səyahət dəstəyi",
+      "deadline": "Payız və Bahar",
+      "official_link": "https://unec.edu.az/en/admission/international-students/"
+    },
+    {
+      "id": "erasmus-uni-007",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Mykolas Romeris University, Litva",
+      "local_university": "UNEC",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Biznes / İqtisadiyyat / Sosial elmlər",
+      "requirements": {
+        "min_gpa": "91+",
+        "language": "B2/C1 ingilis dili",
+        "other": "Bir semestrlik mübadilə; daxili rəqabətli seçim"
+      },
+      "financial_coverage": "Təhsil haqqı ödənilmir; stipendiya və səyahət dəstəyi",
+      "deadline": "Payız və Bahar",
+      "official_link": "https://unec.edu.az/en/admission/international-students/"
+    },
+    {
+      "id": "erasmus-uni-008",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Sapienza University of Rome, İtaliya",
+      "local_university": "UNEC",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "İqtisadiyyat / Biznes / Menecment",
+      "requirements": {
+        "min_gpa": "91+",
+        "language": "B2/C1 ingilis dili və ya host-un tələbi",
+        "other": "CV, transcript, motivasiya məktubu, passport/ID"
+      },
+      "financial_coverage": "Təhsil haqqından azadolma, stipendiya və yol dəstəyi",
+      "deadline": "Payız və Bahar",
+      "official_link": "https://unec.edu.az/en/admission/international-students/"
+    },
+    {
+      "id": "erasmus-uni-009",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Polytechnic Institute of Bragança, Portuqaliya",
+      "local_university": "BANM",
+      "degree": "Magistr / Bakalavr",
+      "field_of_study": "Mühəndislik",
+      "requirements": {
+        "min_gpa": "Bəzi çağırışlarda 80/100+",
+        "language": "İngilis dili biliyi; çağırışa görə əlavə sübut tələb oluna bilər",
+        "other": "Məsələn bəzi KA171 çağırışlarında CV, motivasiya məktubu, passport surəti; uyğun ixtisas və kurs ili tələbi proqramdan asılıdır"
+      },
+      "financial_coverage": "Erasmus+ qrantı, təhsil haqqından azadolma, mobilite dəstəyi",
+      "deadline": "Semestrlik çağırışlara görə dəyişir",
+      "official_link": "https://bhos.edu.az/en/page/120/erasmus"
+    },
+    {
+      "id": "erasmus-uni-010",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "University of Valladolid, İspaniya",
+      "local_university": "BANM",
+      "degree": "Bakalavr",
+      "field_of_study": "Proses avtomatlaşdırması və əlaqəli mühəndislik sahələri",
+      "requirements": {
+        "min_gpa": "Çağırışa görə; BANM Erasmus çağırışlarında akademik seçmə tətbiq olunur",
+        "language": "İngilis dili və ya host-un istədiyi tədris dili",
+        "other": "Proqram üzrə uyğun department tələb olunur"
+      },
+      "financial_coverage": "Erasmus+ mobilite qrantı və təhsil haqqından azadolma",
+      "deadline": "Payız / Bahar çağırışları",
+      "official_link": "https://bhos.edu.az/en/news/1733"
+    },
+    {
+      "id": "erasmus-uni-011",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "University of Alcalá, İspaniya",
+      "local_university": "BANM",
+      "degree": "Bakalavr",
+      "field_of_study": "Proses avtomatlaşdırması / Mühəndislik",
+      "requirements": {
+        "min_gpa": "Çağırışa görə",
+        "language": "İngilis dili və ya host universitet tələbi",
+        "other": "Tələbə department uyğunluğu əsas meyardır"
+      },
+      "financial_coverage": "Erasmus+ qrantı və təhsil haqqı azadolması",
+      "deadline": "Payız / Bahar",
+      "official_link": "https://bhos.edu.az/en/news/1733"
+    },
+    {
+      "id": "erasmus-uni-012",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "University of West Attica, Yunanıstan",
+      "local_university": "BANM",
+      "degree": "Bakalavr",
+      "field_of_study": "Process Automation Engineering",
+      "requirements": {
+        "min_gpa": "Çağırışa görə akademik seçim",
+        "language": "İngilis dili",
+        "other": "Erasmus+ üzrə uyğun department və daxili seçim"
+      },
+      "financial_coverage": "Erasmus+ qrantı, təhsil haqqından azadolma",
+      "deadline": "Payız / Bahar",
+      "official_link": "https://bhos.edu.az/kcfinder/upload/files/List%20of%20Universities%20%E2%80%93%20Erasmus%2B%20ICM.pdf"
+    },
+    {
+      "id": "erasmus-uni-013",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Koblenz University of Applied Sciences, Almaniya",
+      "local_university": "BMU",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Biznes / Mühəndislik / İT",
+      "requirements": {
+        "min_gpa": "Rəsmi vahid hədd açıq göstərilmir; daxili seçim tətbiq olunur",
+        "language": "Tədris dilinə uyğun dil biliyi",
+        "other": "Mübadilə və kredits tanınması proqram və fakültə razılığı ilə aparılır"
+      },
+      "financial_coverage": "Erasmus+ mobilite qrantı və təhsil haqqından azadolma",
+      "deadline": "Payız və Bahar çağırışları",
+      "official_link": "https://iro.beu.edu.az/az/page/erasmus-ka1-232"
+    },
+    {
+      "id": "erasmus-uni-014",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Sapienza University of Rome, İtaliya",
+      "local_university": "BMU",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Mühəndislik / İT",
+      "requirements": {
+        "min_gpa": "Daxili akademik seçim",
+        "language": "İngilis dili və ya host tələbi",
+        "other": "Fakültə uyğunluğu və əvvəlcədən kurs tanınması"
+      },
+      "financial_coverage": "Erasmus+ qrantı və təhsil haqqı azadolması",
+      "deadline": "Payız / Bahar",
+      "official_link": "https://iro.beu.edu.az/az/page/erasmus-ka1-232"
+    },
+    {
+      "id": "erasmus-uni-015",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Polytechnic Institute of Bragança, Portuqaliya",
+      "local_university": "BMU",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Mühəndislik",
+      "requirements": {
+        "min_gpa": "Daxili seçim",
+        "language": "İngilis dili",
+        "other": "Mübadilə kvotaları və department uyğunluğu əsasında seçim"
+      },
+      "financial_coverage": "Erasmus+ təhsil haqqı azadolması və qrant",
+      "deadline": "Payız / Bahar",
+      "official_link": "https://iro.beu.edu.az/az/page/erasmus-ka1-232"
+    },
+    {
+      "id": "erasmus-uni-016",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "University of Jaén, İspaniya",
+      "local_university": "BMU",
+      "degree": "Bakalavr / Magistr / Staff mobility",
+      "field_of_study": "Mühəndislik / İdarəetmə / əlaqəli sahələr",
+      "requirements": {
+        "min_gpa": "Daxili seçim",
+        "language": "İngilis və ya ispan/host tələbi",
+        "other": "Beynəlxalq həftə və mobilite çağırışları ayrıca elan olunur"
+      },
+      "financial_coverage": "Erasmus+ qrantı və təhsil haqqından azadolma",
+      "deadline": "Çağırışa görə",
+      "official_link": "https://iro.beu.edu.az/en/article/the-next-call-within-the-erasmus-program-1856"
+    },
+    {
+      "id": "erasmus-uni-017",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Sapienza University of Rome, İtaliya",
+      "local_university": "Xəzər Universiteti",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Biznes / Sosial elmlər / Humanitar / Mühəndislik",
+      "requirements": {
+        "min_gpa": "85+",
+        "language": "İngilis dili biliyi sertifikatı",
+        "other": "Ən azı 1-ci ili tamamlamalıdır; son 6 ayda intizam cəzası olmamalıdır"
+      },
+      "financial_coverage": "Adətən aylıq 800-900 EUR civarında Erasmus+ yaşayış qrantı və yol dəstəyi, üstəlik təhsil haqqından azadolma",
+      "deadline": "Payız / Bahar çağırışları",
+      "official_link": "https://international.khazar.org/erasmus/"
+    },
+    {
+      "id": "erasmus-uni-018",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Kozminski University, Polşa",
+      "local_university": "Xəzər Universiteti",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Biznes / İdarəetmə",
+      "requirements": {
+        "min_gpa": "85+",
+        "language": "İngilis dili sertifikatı",
+        "other": "1-ci il tamamlanmalı, intizam problemi olmamalıdır"
+      },
+      "financial_coverage": "Erasmus+ qrantı + təhsil haqqından azadolma",
+      "deadline": "Payız / Bahar",
+      "official_link": "https://international.khazar.org/erasmus/"
+    },
+    {
+      "id": "erasmus-uni-019",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "University of Ljubljana, Sloveniya",
+      "local_university": "Xəzər Universiteti",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Sosial elmlər / Biznes / Humanitar",
+      "requirements": {
+        "min_gpa": "85+",
+        "language": "İngilis dili sertifikatı",
+        "other": "Ən azı ilk il bitməlidir"
+      },
+      "financial_coverage": "Erasmus+ təhsil haqqı azadolması və aylıq qrant",
+      "deadline": "Payız / Bahar",
+      "official_link": "https://international.khazar.org/erasmus/"
+    },
+    {
+      "id": "erasmus-uni-020",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Middle East Technical University, Türkiyə",
+      "local_university": "Xəzər Universiteti",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Mühəndislik / İT / əlaqəli sahələr",
+      "requirements": {
+        "min_gpa": "85+",
+        "language": "İngilis dili sertifikatı",
+        "other": "İlk il tamamlanmalı və intizam qaydaları pozulmamalıdır"
+      },
+      "financial_coverage": "Erasmus+ və ya partnyor mobilite dəstəyi, təhsil haqqından azadolma",
+      "deadline": "Payız / Bahar",
+      "official_link": "https://international.khazar.org/erasmus/"
+    },
+    {
+      "id": "erasmus-uni-021",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "University of Siegen, Almaniya",
+      "local_university": "ADNSU",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Mühəndislik / İT / Menecment",
+      "requirements": {
+        "min_gpa": "75+",
+        "language": "Adətən ən azı B2 ingilis dili",
+        "other": "2-ci və 3-cü kurs bakalavrlar və 1-ci kurs magistrlər; yaxşı akademik və intizam göstəricisi"
+      },
+      "financial_coverage": "Təhsil haqqı azadolması və Erasmus+/mübadilə qrantları proqramdan asılı olaraq",
+      "deadline": "Adətən payızda növbəti akademik il üçün açılır",
+      "official_link": "https://asoiu.edu.az/ico"
+    },
+    {
+      "id": "erasmus-uni-022",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "University of Leicester, Birləşmiş Krallıq",
+      "local_university": "ADNSU",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Mühəndislik / Menecment / əlaqəli sahələr",
+      "requirements": {
+        "min_gpa": "75+",
+        "language": "B2 ingilis dili",
+        "other": "Yalnız uyğun kurs və fakültələr üzrə; sənədlər onlayn təqdim olunur"
+      },
+      "financial_coverage": "Təhsil haqqı azadolması və qrant imkanları proqramdan asılıdır",
+      "deadline": "Payız / Bahar çağırışları",
+      "official_link": "https://asoiu.edu.az/ico"
+    },
+    {
+      "id": "erasmus-uni-023",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Keele University, Birləşmiş Krallıq",
+      "local_university": "ADNSU",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Mühəndislik / Sosial elmlər / Biznes",
+      "requirements": {
+        "min_gpa": "75+",
+        "language": "B2 ingilis dili",
+        "other": "2-ci və 3-cü kurs bakalavrlar, 1-ci kurs magistrlər"
+      },
+      "financial_coverage": "Mübadilə qrantı və təhsil haqqı azadolması",
+      "deadline": "Payız / Bahar",
+      "official_link": "https://asoiu.edu.az/ico"
+    },
+    {
+      "id": "erasmus-uni-024",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Mübadilə Proqramı",
+      "host_university": "Gdansk University, Polşa",
+      "local_university": "ADNSU",
+      "degree": "Bakalavr / Magistr",
+      "field_of_study": "Mühəndislik / Menecment / İqtisadiyyat",
+      "requirements": {
+        "min_gpa": "75+",
+        "language": "B2 ingilis dili",
+        "other": "Online sənəd qəbulu, motivasiya və akademik uyğunluq nəzərə alınır"
+      },
+      "financial_coverage": "Təhsil haqqı azadolması və mübadilə dəstəyi",
+      "deadline": "Payız / Bahar",
+      "official_link": "https://asoiu.edu.az/ico"
+    }
+  ],
+  "affordable_eu_programs": [
+    {
+      "id": "studyportals-eu-001",
+      "source_type": "Xaricdə Təhsil",
+      "program_name": "Computer Science",
+      "host_university": "University of Bonn, Germany",
+      "local_university": "All",
+      "degree": "Magistr",
+      "field_of_study": "IT",
+      "requirements": {
+        "min_gpa": "Rəsmi minimum GPA göstərilmir",
+        "language": "TOEFL / IELTS / CAE tələb olunur; bakalavr tam ingilis dilində olsa belə bəzi ölkələr üçün ayrıca sertifikat istənir",
+        "other": "Uyğun bakalavr bazası; sənədlər portal vasitəsilə yüklənir"
+      },
+      "financial_coverage": "Ödənişsiz (təhsil haqqı yoxdur); yalnız semestr contribution ödənilir",
+      "deadline": "2026/2027 qış semestri üçün 15 may 2026 - 1 iyun 2026 (non-EEA)",
+      "official_link": "https://www.informatik.uni-bonn.de/en/studies/master-programs/master-program-application"
+    },
+    {
+      "id": "studyportals-eu-002",
+      "source_type": "Xaricdə Təhsil",
+      "program_name": "Cyber Security",
+      "host_university": "University of Bonn, Germany",
+      "local_university": "All",
+      "degree": "Magistr",
+      "field_of_study": "IT / Cybersecurity",
+      "requirements": {
+        "min_gpa": "Rəsmi minimum GPA göstərilmir",
+        "language": "TOEFL / IELTS / CAE",
+        "other": "Uyğun kompüter elmləri bazası və rəsmi onlayn müraciət"
+      },
+      "financial_coverage": "Ödənişsiz; yalnız semestr contribution",
+      "deadline": "2026/2027 qış semestri üçün 15 may 2026 - 1 iyun 2026 (non-EEA)",
+      "official_link": "https://www.informatik.uni-bonn.de/en/studies/master-programs/master-program-application"
+    },
+    {
+      "id": "studyportals-eu-003",
+      "source_type": "Xaricdə Təhsil",
+      "program_name": "Artificial Intelligence",
+      "host_university": "University of Bonn, Germany",
+      "local_university": "All",
+      "degree": "Magistr",
+      "field_of_study": "IT / Artificial Intelligence",
+      "requirements": {
+        "min_gpa": "Rəsmi minimum GPA göstərilmir",
+        "language": "TOEFL / IELTS / CAE",
+        "other": "Proqramın 1 oktyabr 2026 başlanğıcı planlaşdırılıb; uyğun bakalavr bazası tələb olunur"
+      },
+      "financial_coverage": "Ödənişsiz; yalnız semestr contribution",
+      "deadline": "2026/2027 qış semestri üçün 15 may 2026 - 1 iyun 2026 (non-EEA)",
+      "official_link": "https://www.informatik.uni-bonn.de/en/studies/master-programs/master-program-application"
+    },
+    {
+      "id": "studyportals-eu-004",
+      "source_type": "Xaricdə Təhsil",
+      "program_name": "Data Science",
+      "host_university": "Sapienza University of Rome, Italy",
+      "local_university": "All",
+      "degree": "Magistr",
+      "field_of_study": "IT / Data Science",
+      "requirements": {
+        "min_gpa": "Rəsmi minimum GPA göstərilmir",
+        "language": "İngilis dili ilə tədris olunur; proqram üzrə pre-admission tələbləri tətbiq edilir",
+        "other": "Uyğun bakalavr bazası; beynəlxalq pre-selection və pre-enrolment mərhələsi"
+      },
+      "financial_coverage": "Çox ucuz: Sapienza üzrə ümumi bachelor/master tuition aralığı təxminən 300-1500 EUR/il; əlavə regional dəstək imkanı",
+      "deadline": "Non-EU müraciət pəncərəsi 22 dekabr 2025 - 15 may 2026",
+      "official_link": "https://corsidilaurea.uniroma1.it/en/course/33519/quality"
+    },
+    {
+      "id": "studyportals-eu-005",
+      "source_type": "Xaricdə Təhsil",
+      "program_name": "Data Science",
+      "host_university": "Vilnius University, Lithuania",
+      "local_university": "All",
+      "degree": "Magistr",
+      "field_of_study": "IT / Data Science",
+      "requirements": {
+        "min_gpa": "Rəsmi minimum GPA göstərilmir",
+        "language": "IELTS Academic 6.5+ / TOEFL iBT 81+ / ekvivalent B2",
+        "other": "Kalkulus, Matrix Algebra, Probability, Statistics və Informatics bazası; lazım olduqda uzaqdan motivasiya müsahibəsi; 2 tövsiyə məktubu və motivasiya məktubu"
+      },
+      "financial_coverage": "Standart təhsil haqqı 6000 EUR/il, lakin non-EU üçün tam tuition fee waiver müsabiqəsi mövcuddur",
+      "deadline": "Təhsil haqqı waiver müraciəti üçün 1 aprel 2026; qəbul dövrü akademik il başlamazdan əvvəl",
+      "official_link": "https://www.vu.lt/en/studies/master-studies/data-science"
+    },
+    {
+      "id": "studyportals-eu-006",
+      "source_type": "Xaricdə Təhsil",
+      "program_name": "Master's Programme in Women’s and Gender Studies (GEMMA)",
+      "host_university": "University of Lodz, Poland",
+      "local_university": "All",
+      "degree": "Magistr",
+      "field_of_study": "Humanitar / Sosial elmlər",
+      "requirements": {
+        "min_gpa": "Rəsmi minimum GPA göstərilmir",
+        "language": "İngilis dili ilə sərbəst çalışma bacarığı",
+        "other": "Müvafiq bakalavr dərəcəsi və onlayn apply mərhələsi"
+      },
+      "financial_coverage": "Çox ucuz: 2000 EUR/il",
+      "deadline": "Təxmini yaz-yay qəbul dövrü; rəsmi apply portalı aktiv olduqda",
+      "official_link": "https://www.uni.lodz.pl/en/ma-masters-degree"
+    },
+    {
+      "id": "studyportals-eu-007",
+      "source_type": "Xaricdə Təhsil",
+      "program_name": "Economics",
+      "host_university": "Sapienza University of Rome, Italy",
+      "local_university": "All",
+      "degree": "Magistr",
+      "field_of_study": "İqtisadiyyat",
+      "requirements": {
+        "min_gpa": "Rəsmi minimum GPA göstərilmir",
+        "language": "İngilis və ya proqramın tədris dili üzrə tələblər",
+        "other": "Pre-selection və Universitaly pre-enrolment prosesi"
+      },
+      "financial_coverage": "Çox ucuz: Sapienza üzrə ümumi bachelor/master tuition aralığı təxminən 300-1500 EUR/il",
+      "deadline": "Non-EU üçün 22 dekabr 2025 - 15 may 2026",
+      "official_link": "https://www.uniroma1.it/en/admissions2024"
+    },
+    {
+      "id": "studyportals-eu-008",
+      "source_type": "Xaricdə Təhsil",
+      "program_name": "Statistics and Decision Support",
+      "host_university": "Sapienza University of Rome, Italy",
+      "local_university": "All",
+      "degree": "Magistr",
+      "field_of_study": "Statistika / Data / İqtisadiyyat",
+      "requirements": {
+        "min_gpa": "Rəsmi minimum GPA göstərilmir",
+        "language": "İngilis və ya proqramın tədris dili üzrə tələb",
+        "other": "Uyğun riyazi/statistik baza və pre-selection prosesi"
+      },
+      "financial_coverage": "Çox ucuz: təxminən 300-1500 EUR/il",
+      "deadline": "Non-EU üçün 22 dekabr 2025 - 15 may 2026",
+      "official_link": "https://www.uniroma1.it/en/admissions2024"
+    },
+    {
+      "id": "studyportals-eu-009",
+      "source_type": "Xaricdə Təhsil",
+      "program_name": "Computer Science",
+      "host_university": "University of Lodz, Poland",
+      "local_university": "All",
+      "degree": "Magistr",
+      "field_of_study": "IT",
+      "requirements": {
+        "min_gpa": "Rəsmi minimum GPA göstərilmir",
+        "language": "İngilis dili ilə tədrisə uyğun səviyyə",
+        "other": "Uyğun kompüter elmləri bazası"
+      },
+      "financial_coverage": "Aşağı xərcli, lakin limitdən yüksək: 3000 EUR/il",
+      "deadline": "Təxmini yaz-yay qəbul dövrü",
+      "official_link": "https://www.uni.lodz.pl/en/ma-masters-degree"
+    },
+    {
+      "id": "studyportals-eu-010",
+      "source_type": "Xaricdə Təhsil",
+      "program_name": "English Studies",
+      "host_university": "University of Lodz, Poland",
+      "local_university": "All",
+      "degree": "Magistr",
+      "field_of_study": "Humanitar / Dil və ədəbiyyat",
+      "requirements": {
+        "min_gpa": "Rəsmi minimum GPA göstərilmir",
+        "language": "İngilis dili yüksək səviyyədə",
+        "other": "Uyğun bakalavr hazırlığı"
+      },
+      "financial_coverage": "Aşağı xərcli, lakin limitə yaxın: 2200 EUR/il",
+      "deadline": "Təxmini yaz-yay qəbul dövrü",
+      "official_link": "https://www.uni.lodz.pl/en/ma-masters-degree"
+    }
+  ]
+}

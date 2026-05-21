@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath AZ | Program Detail</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="container">
+                <div class="navbar panel">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <span class="brand-name">EduPath AZ</span>
+                    </a>
+                    <button class="mobile-toggle" type="button" data-mobile-toggle aria-label="Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="nav-center">
+                        <nav class="nav-links">
+                            <a href="index" data-i18n="nav_home">Home</a>
+                            <a class="active" href="universities" data-i18n="nav_universities">Universities</a>
+                            <a href="scholarships" data-i18n="nav_scholarships">Scholarships</a>
+                            <a href="erasmus" data-i18n="nav_erasmus">Erasmus</a>
+                            <a href="about" data-i18n="nav_about">About</a>
+                        </nav>
+                    </div>
+                    <div class="nav-actions">
+                        <div class="lang-selector" id="lang-switcher">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>AZ</span>
+                            <i class="fa-solid fa-chevron-down fa-xs"></i>
+                            <div class="lang-dropdown">
+                                <div onclick="i18n.setLanguage('az')">AZ</div>
+                                <div onclick="i18n.setLanguage('en')">EN</div>
+                            </div>
+                        </div>
+                        <div class="nav-divider"></div>
+                        <a class="btn btn-light btn-md" href="login" data-i18n="nav_signin">Sign In / Up</a>
+                        <a class="avatar" href="assistant">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="User">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="section">
+            <div class="container detail-grid">
+                <section class="detail-main">
+                    <div class="breadcrumb" data-detail-breadcrumb>
+                        <a href="index">Ana Səhifə</a>
+                        <i class="fa-solid fa-chevron-right fa-xs"></i>
+                        <span>Detallar</span>
+                    </div>
+
+                    <div class="detail-hero">
+                        <div class="detail-heading">
+                            <div class="detail-thumb detail-thumb-icon">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <h1 class="detail-title" data-detail-title data-i18n="loading">Proqram yüklənir...</h1>
+                                <div class="detail-subline" data-detail-subline>
+                                    <span data-i18n="loading">Məlumat yüklənir</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-actions">
+                            <a class="btn btn-light btn-lg" href="javascript:history.back()"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="detail_back">Geri</span></a>
+                            <a class="btn btn-primary btn-lg" href="assistant"><i class="fa-regular fa-message"></i> <span data-i18n="ask_ai_btn">AI Köməkçiyə Soruş</span></a>
+                        </div>
+                    </div>
+
+                    <div class="detail-tags" data-detail-tags></div>
+
+                    <div class="detail-tabs">
+                        <button class="detail-tab active" type="button" data-tab-button="overview" data-i18n="tab_overview">İcmal</button>
+                        <button class="detail-tab" type="button" data-tab-button="requirements" data-i18n="tab_requirements">Tələblər</button>
+                        <button class="detail-tab" type="button" data-tab-button="process" data-i18n="tab_process">Necə müraciət etməli</button>
+                        <button class="detail-tab" type="button" data-tab-button="funding" data-i18n="tab_funding">Təqaüdlər</button>
+                        <button class="detail-tab" type="button" data-tab-button="reviews" data-i18n="tab_reviews">Rəylər</button>
+                    </div>
+
+                    <div class="tab-panel active" data-tab-panel="overview">
+                        <div class="overview-card panel">
+                            <h3 class="section-title" style="font-size:2.1rem;" data-i18n="quick_info">Qısa Məlumat</h3>
+                            <p data-detail-overview data-i18n="loading">Məlumat yüklənir...</p>
+                            <ul class="overview-points" data-detail-highlights></ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" data-tab-panel="requirements">
+                        <div class="requirements-list panel">
+                            <h3 class="section-title" style="font-size:2.1rem;" data-i18n="admission_reqs">Qəbul tələbləri</h3>
+                            <ul data-detail-requirements></ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" data-tab-panel="process">
+                        <div class="requirements-list panel">
+                            <h3 class="section-title" style="font-size:2.1rem;" data-i18n="application_process">Müraciət prosesi</h3>
+                            <ul data-detail-process></ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" data-tab-panel="funding">
+                        <div class="requirements-list panel">
+                            <h3 class="section-title" style="font-size:2.1rem;" data-i18n="funding_opps">Maliyyələşmə imkanları</h3>
+                            <ul data-detail-funding></ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" data-tab-panel="reviews">
+                        <div class="requirements-list panel">
+                            <h3 class="section-title" style="font-size:2.1rem;" data-i18n="extra_notes">Əlavə qeydlər</h3>
+                            <ul class="overview-points" data-detail-notes></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="detail-side">
+                    <div class="fit-card panel">
+                        <h3 data-i18n="quick_fit">Qısa Uyğunluq</h3>
+                        <div class="fit-score">
+                            <strong data-detail-score>88%</strong>
+                            <span class="fit-level" data-detail-score-label data-i18n="strong_match">Güclü Uyğunluq</span>
+                        </div>
+                        <div class="meter">
+                            <div class="meter-head"><span data-i18n="academic_fit">Akademik uyğunluq</span><span data-meter-academic-label>90%</span></div>
+                            <div class="meter-bar"><span data-meter-academic style="width:90%"></span></div>
+                        </div>
+                        <div class="meter">
+                            <div class="meter-head"><span data-i18n="lang_prep_fit">Dil və sənəd hazırığı</span><span data-meter-language-label>86%</span></div>
+                            <div class="meter-bar"><span data-meter-language style="width:86%"></span></div>
+                        </div>
+                        <div class="meter">
+                            <div class="meter-head"><span data-i18n="finance_fit">Maliyyə uyğunluğu</span><span data-meter-budget-label>92%</span></div>
+                            <div class="meter-bar"><span class="alt" data-meter-budget style="width:92%"></span></div>
+                        </div>
+                        <p class="assistant-note" data-detail-fit-note>...</p>
+                    </div>
+
+                    <div class="timeline-card panel">
+                        <div class="timeline-card-head"><i class="fa-regular fa-calendar"></i> <span data-i18n="important_dates">Vacib tarixlər</span></div>
+                        <div class="timeline-row"><p>Deadline:</p><strong class="danger" data-detail-deadline data-i18n="loading">Yüklənir...</strong></div>
+                        <div class="timeline-row"><p><span data-i18n="degree">Səviyyə</span>:</p><strong data-detail-degree data-i18n="loading">Yüklənir...</strong></div>
+                        <div class="timeline-row"><p><span data-i18n="field">Sahə</span>:</p><strong data-detail-field data-i18n="loading">Yüklənir...</strong></div>
+                    </div>
+
+                    <div class="tuition-card panel">
+                        <div class="tuition-top">
+                            <div class="tuition-icon"><i class="fa-solid fa-globe"></i></div>
+                            <div>
+                                <div class="muted">Maliyyə və rəsmi keçid</div>
+                                <strong data-detail-finance data-i18n="loading">Yüklənir...</strong>
+                            </div>
+                        </div>
+                        <a class="btn btn-primary btn-lg" href="#" target="_blank" rel="noreferrer" data-detail-official-link data-i18n="official_page_btn">Rəsmi səhifəyə keç <i class="fa-solid fa-arrow-right"></i></a>
+                        <p class="tuition-note" data-detail-note>...</p>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="brand">
+                            <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <span class="brand-name">EduPath AZ</span>
+                        </div>
+                        <p class="muted" data-i18n="footer_tagline">AI ilə xaricdə təhsil yolunu asanlaşdırırıq.</p>
+                    </div>
+                    <div class="footer-nav">
+                        <h4 data-i18n="footer_quick_links">Sürətli Keçidlər</h4>
+                        <a href="universities" data-i18n="nav_universities">Universities</a>
+                        <a href="scholarships" data-i18n="nav_scholarships">Scholarships</a>
+                        <a href="erasmus" data-i18n="nav_erasmus">Erasmus</a>
+                    </div>
+                    <div class="footer-contact">
+                        <h4 data-i18n="footer_contact">Əlaqə</h4>
+                        <p>info@edupath.az</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p class="muted">&copy; 2026 EduPath AZ. <span data-i18n="footer_rights">Bütün hüquqlar qorunur.</span></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

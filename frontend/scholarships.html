@@ -3,79 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduPath AZ - Scholarships</title>
+    <title>EduPath AZ | Təqaüdlər</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        .page-header { text-align: center; padding: 4rem 1rem 2rem; }
-        .page-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
-        .page-subtitle { color: var(--text-light); }
-        .content-section { max-width: 1000px; margin: 0 auto; padding: 2rem 5%; }
-        .scholarship-card { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; transition: 0.3s; }
-        .scholarship-card:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.05); transform: translateY(-3px);}
-        .sch-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; color: var(--primary); }
-        .sch-info { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
-        .sch-info-item { display: flex; align-items: center; gap: 0.75rem; font-size: 0.95rem; }
-        .sch-info-icon { color: var(--secondary); }
-        .btn-apply { background: linear-gradient(90deg, var(--primary), var(--secondary)); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    </style>
 </head>
 <body>
-    <header class="navbar">
-        <div class="logo">
-            <span class="icon">🎓</span>
-            <span class="brand-name">EduPath AZ</span>
-        </div>
-        <nav class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="universities.html">Universities</a>
-            <a href="scholarships.html" class="active">Scholarships</a>
-            <a href="erasmus.html">Erasmus</a>
-            <a href="about.html">About</a>
-        </nav>
-        <div class="nav-actions">
-            <div class="lang-selector">
-                <i class="fas fa-globe"></i> AZ <i class="fas fa-chevron-down text-xs"></i>
-            </div>
-            <button class="btn-signin">Sign In</button>
-            <div class="user-avatar">
-                <img src="https://ui-avatars.com/api/?name=User&background=6331fc&color=fff" alt="Avatar">
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <section class="page-header">
-            <h1 class="page-title">Scholarships</h1>
-            <p class="page-subtitle">Discover financial aid opportunities for your studies.</p>
-        </section>
-
-        <section class="content-section">
-            <div class="scholarship-card">
-                <h3 class="sch-title">DAAD Scholarship Programs</h3>
-                <div class="sch-info">
-                    <div class="sch-info-item"><i class="fas fa-map-marker-alt sch-info-icon"></i> Germany</div>
-                    <div class="sch-info-item"><i class="fas fa-graduation-cap sch-info-icon"></i> Master's, PhD</div>
-                    <div class="sch-info-item"><i class="fas fa-money-bill-wave sch-info-icon"></i> Fully Funded (Monthly Stipend)</div>
-                    <div class="sch-info-item"><i class="fas fa-calendar-alt sch-info-icon"></i> Deadline: Oct 15, 2024</div>
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="container">
+                <div class="navbar panel">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <span class="brand-name">EduPath AZ</span>
+                    </a>
+                    <button class="mobile-toggle" type="button" data-mobile-toggle aria-label="Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="nav-center">
+                        <nav class="nav-links">
+                            <a href="index" data-i18n="nav_home">Home</a>
+                            <a href="universities" data-i18n="nav_universities">Universities</a>
+                            <a class="active" href="scholarships" data-i18n="nav_scholarships">Scholarships</a>
+                            <a href="erasmus" data-i18n="nav_erasmus">Erasmus</a>
+                            <a href="about" data-i18n="nav_about">About</a>
+                        </nav>
+                    </div>
+                    <div class="nav-actions">
+                        <div class="lang-selector" id="lang-switcher">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>AZ</span>
+                            <i class="fa-solid fa-chevron-down fa-xs"></i>
+                            <div class="lang-dropdown">
+                                <div onclick="i18n.setLanguage('az')">AZ</div>
+                                <div onclick="i18n.setLanguage('en')">EN</div>
+                            </div>
+                        </div>
+                        <div class="nav-divider"></div>
+                        <a class="btn btn-light btn-md" href="login" data-i18n="nav_signin">Sign In / Up</a>
+                        <a class="avatar" href="assistant">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="User">
+                        </a>
+                    </div>
                 </div>
-                <p style="margin-bottom:1.5rem; color:var(--text-light);">The DAAD offers various scholarship programs to international students wanting to study in Germany at all academic levels.</p>
-                <button class="btn-apply">View Details</button>
             </div>
+        </header>
 
-            <div class="scholarship-card">
-                <h3 class="sch-title">Government Scholarship Program (HTP)</h3>
-                <div class="sch-info">
-                    <div class="sch-info-item"><i class="fas fa-map-marker-alt sch-info-icon"></i> Various Countries</div>
-                    <div class="sch-info-item"><i class="fas fa-graduation-cap sch-info-icon"></i> Bachelor, Master, PhD</div>
-                    <div class="sch-info-item"><i class="fas fa-money-bill-wave sch-info-icon"></i> Tuition + Living Expenses</div>
-                    <div class="sch-info-item"><i class="fas fa-calendar-alt sch-info-icon"></i> Deadline: May 30, 2024</div>
+        <main class="section">
+            <div class="container">
+                <div class="page-head">
+                    <div>
+                        <div class="eyebrow" data-i18n="scholarships_eyebrow"><i class="fa-solid fa-award"></i> Dövlət və beynəlxalq maliyyə dəstəyi</div>
+                        <h1 class="page-title" data-i18n="scholarships_title">Təqaüdlər və maliyyələşmə</h1>
+                        <p data-i18n="scholarships_desc">Uyğunluq, əhatə dairəsi və son tarixə görə seçilmiş təqaüd imkanları.</p>
+                    </div>
+                    <a class="btn btn-primary btn-lg" href="assistant" data-i18n="check_match_btn">AI ilə uyğunluğunu yoxla</a>
                 </div>
-                <p style="margin-bottom:1.5rem; color:var(--text-light);">State Program for studying abroad for citizens of the Republic of Azerbaijan.</p>
-                <button class="btn-apply">View Details</button>
+
+                <div class="service-grid" data-scholarships-grid>
+                    <article class="service-card panel loading-card">
+                        <div class="service-icon"><i class="fa-solid fa-spinner"></i></div>
+                        <h3 data-i18n="loading">Yüklənir...</h3>
+                    </article>
+                </div>
             </div>
-        </section>
-    </main>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="brand">
+                            <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <span class="brand-name">EduPath AZ</span>
+                        </div>
+                        <p class="muted" data-i18n="footer_tagline">AI ilə xaricdə təhsil yolunu asanlaşdırırıq.</p>
+                    </div>
+                    <div class="footer-nav">
+                        <h4 data-i18n="footer_quick_links">Sürətli Keçidlər</h4>
+                        <a href="universities" data-i18n="nav_universities">Universities</a>
+                        <a href="scholarships" data-i18n="nav_scholarships">Scholarships</a>
+                        <a href="erasmus" data-i18n="nav_erasmus">Erasmus</a>
+                    </div>
+                    <div class="footer-contact">
+                        <h4 data-i18n="footer_contact">Əlaqə</h4>
+                        <p>info@edupath.az</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p class="muted">&copy; 2026 EduPath AZ. <span data-i18n="footer_rights">Bütün hüquqlar qorunur.</span></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

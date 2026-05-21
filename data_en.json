@@ -1,0 +1,671 @@
+{
+  "government_scholarships": [
+    {
+      "id": "gov-sch-001",
+      "source_type": "Government Scholarship",
+      "program_name": "Chevening Scholarship",
+      "host_university": "Eligible Master's programs across the United Kingdom",
+      "local_university": "All",
+      "degree": "Master",
+      "field_of_study": "All fields",
+      "requirements": {
+        "min_gpa": "None",
+        "language": "No direct minimum IELTS/TOEFL score specified; must meet the language requirement of the chosen university",
+        "other": "Must be a citizen of an eligible country including Azerbaijan; at least 2800 hours of work experience after graduation; commitment to return to home country for at least 2 years; apply to 3 eligible UK courses; at least 1 unconditional offer by July 9, 2026"
+      },
+      "financial_coverage": "Fully Funded (tuition, monthly stipend, travel and additional allowances)",
+      "deadline": "Applications currently closed; main offer stage for 2026 cycle is July 9, 2026",
+      "official_link": "https://www.chevening.org/resource-hub/guidance/eligibility/"
+    },
+    {
+      "id": "gov-sch-002",
+      "source_type": "Government Scholarship",
+      "program_name": "DAAD Study Scholarships - Master Studies for All Academic Disciplines",
+      "host_university": "State or state-recognized universities in Germany",
+      "local_university": "All",
+      "degree": "Master",
+      "field_of_study": "Multiple fields except architecture and arts",
+      "requirements": {
+        "min_gpa": "No official minimum GPA specified",
+        "language": "Official proof of language proficiency required; e.g. TestDaF/DSH for German, IELTS/TOEFL/PTE for English",
+        "other": "First degree must be completed before funding starts; degree usually not older than 6 years at the application deadline; admission to a German university must be secured separately; persons who have lived in Germany for more than 15 months may not be eligible"
+      },
+      "financial_coverage": "Monthly 992 EUR, insurance, travel allowance, annual 460 EUR study aid, possible rent and family supplements; tuition usually not covered separately",
+      "deadline": "Application dates updated annually in the second quarter; usually between June and September",
+      "official_link": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200"
+    },
+    {
+      "id": "gov-sch-003",
+      "source_type": "Government Scholarship",
+      "program_name": "Fulbright Foreign Student Program",
+      "host_university": "US universities",
+      "local_university": "All",
+      "degree": "Master / PhD",
+      "field_of_study": "Most fields except medicine, dentistry, pharmacy and fields with clinical requirements",
+      "requirements": {
+        "min_gpa": "No official minimum GPA specified; strong academic record required",
+        "language": "Recommended minimum: TOEFL PBT 550 / TOEFL iBT 79-80 / IELTS 6.5",
+        "other": "Residency in the applying country; US bachelor's equivalent degree by the start of the program; must not have US citizenship; additional conditions vary by country and are applied by the local US embassy/commission"
+      },
+      "financial_coverage": "Fully Funded (financial support, J-1 visa sponsorship, health benefit plan, enrichment activities)",
+      "deadline": "Varies by country; usually spring-summer application period",
+      "official_link": "https://foreign.fulbrightonline.org/apply"
+    },
+    {
+      "id": "gov-sch-004",
+      "source_type": "Government Scholarship",
+      "program_name": "Türkiye Scholarships",
+      "host_university": "Turkish universities",
+      "local_university": "All",
+      "degree": "Bachelor / Master / PhD",
+      "field_of_study": "Engineering / Social Sciences / Health / Humanities / Natural Sciences / Arts",
+      "requirements": {
+        "min_gpa": "70% for Bachelor; 75% for Master and PhD; 90% for medicine, dentistry, and pharmacy",
+        "language": "Central minimum IELTS/TOEFL score not specified; program and university requirements apply",
+        "other": "Under 21 for Bachelor; under 30 for Master; under 35 for PhD; Turkish citizens not eligible; candidates graduating by the end of the current academic year can apply"
+      },
+      "financial_coverage": "Fully Funded (university placement, tuition, monthly stipend, dormitory, medical insurance, one-time flight, and 1-year Turkish language prep)",
+      "deadline": "Traditional main application period: January 10 - February 20 each year",
+      "official_link": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms"
+    },
+    {
+      "id": "gov-sch-005",
+      "source_type": "Government Scholarship",
+      "program_name": "State Program for the Education of Youth in Prestigious Foreign Higher Education Institutions for 2022-2028",
+      "host_university": "Top-ranked foreign universities on the State Program list or exceptional cases",
+      "local_university": "All",
+      "degree": "Bachelor / Master / PhD",
+      "field_of_study": "Priority specialization fields",
+      "requirements": {
+        "min_gpa": "No GPA requirement specified; for Bachelor, minimum 400 in technical groups and 550 in other fields via State Exam (DIM)",
+        "language": "International certificate confirming at least C1 level in the language of instruction (e.g. IELTS, TOEFL, TestDaF, DELF, JLPT, TOPIK, etc.)",
+        "other": "Candidate must first secure admission from an eligible foreign university; language/foundation courses not funded; some IB/A Level/AP and SAT/ACT results may exempt from DIM or language certificate"
+      },
+      "financial_coverage": "Fully Funded (tuition, visa and registration, monthly living allowance, medical insurance, international transport, bank/plastic card expenses)",
+      "deadline": "April 15, 2026 - June 5, 2026, 18:00 for 2026/2027 intake",
+      "official_link": "https://dp.edu.az/az/faq"
+    }
+  ],
+  "erasmus_partnerships": [
+    {
+      "id": "erasmus-uni-001",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Sciences Po Lille, France",
+      "local_university": "ADA University",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Politics / International Relations / Social Sciences / Business",
+      "requirements": {
+        "min_gpa": "Min 2.50 CGPA for Bachelor; min 3.00 CGPA for Master",
+        "language": "English proficiency matching the host university's instruction language",
+        "other": "Bachelor student must complete at least 60 credits, Master student at least 18 credits; no exchange in the last semester; credit transfer agreed in advance with academic advisor"
+      },
+      "financial_coverage": "Usually Erasmus+ grant or tuition waiver based on host agreement; living support depends on the program",
+      "deadline": "Fall or Spring semester; internal calls usually a few months before the semester",
+      "official_link": "https://www.ada.edu.az/en/experience/exchange-programs"
+    },
+    {
+      "id": "erasmus-uni-002",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "University of Bologna, Italy",
+      "local_university": "ADA University",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Business / IT / Public Policy / Humanities",
+      "requirements": {
+        "min_gpa": "Min 2.50 CGPA for Bachelor; min 3.00 CGPA for Master",
+        "language": "English or language required by the host university",
+        "other": "Bachelor must complete 60 credits, Master 18 credits; last semester at ADA not suitable for exchange"
+      },
+      "financial_coverage": "Tuition waiver; grant opportunities vary by partnership mechanism",
+      "deadline": "Fall / Spring",
+      "official_link": "https://www.ada.edu.az/en/experience/exchange-programs"
+    },
+    {
+      "id": "erasmus-uni-003",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Tallinn University of Technology, Estonia",
+      "local_university": "ADA University",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Engineering / IT / Business",
+      "requirements": {
+        "min_gpa": "Min 2.50 CGPA for Bachelor; min 3.00 CGPA for Master",
+        "language": "Ability to study in English",
+        "other": "Credit compatibility and pre-approved course plan required"
+      },
+      "financial_coverage": "Tuition waiver; Erasmus+ or other mobility support possible",
+      "deadline": "Fall / Spring",
+      "official_link": "https://www.ada.edu.az/en/experience/exchange-programs"
+    },
+    {
+      "id": "erasmus-uni-004",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Kozminski University, Poland",
+      "local_university": "ADA University",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Business / Management / Economics",
+      "requirements": {
+        "min_gpa": "Min 2.50 CGPA for Bachelor; min 3.00 CGPA for Master",
+        "language": "Level suitable for English instruction",
+        "other": "Credit transfer and program compatibility must be pre-approved"
+      },
+      "financial_coverage": "Tuition waiver; monthly support possible by grant model",
+      "deadline": "Fall / Spring",
+      "official_link": "https://www.ada.edu.az/en/experience/exchange-programs"
+    },
+    {
+      "id": "erasmus-uni-005",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "University of Lodz, Poland",
+      "local_university": "UNEC",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Economics / Business / Management",
+      "requirements": {
+        "min_gpa": "91+",
+        "language": "B2/C1 English; TOEFL, IELTS or department certificate on instruction language",
+        "other": "Transcript, CV, passport/ID, motivation letter; one-semester selection"
+      },
+      "financial_coverage": "Fully Funded type Erasmus+ package: no tuition, travel and living support, monthly stipend",
+      "deadline": "Calls for Fall and Spring semesters",
+      "official_link": "https://unec.edu.az/en/erasmus-proqrami/"
+    },
+    {
+      "id": "erasmus-uni-006",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "University of Montpellier, France",
+      "local_university": "UNEC",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Economics / Business / Management",
+      "requirements": {
+        "min_gpa": "91+",
+        "language": "B2/C1 English or required instruction language",
+        "other": "CV, transcript, passport/ID, motivation letter"
+      },
+      "financial_coverage": "No tuition; monthly stipend and travel support",
+      "deadline": "Fall and Spring",
+      "official_link": "https://unec.edu.az/en/admission/international-students/"
+    },
+    {
+      "id": "erasmus-uni-007",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Mykolas Romeris University, Lithuania",
+      "local_university": "UNEC",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Business / Economics / Social Sciences",
+      "requirements": {
+        "min_gpa": "91+",
+        "language": "B2/C1 English",
+        "other": "One-semester exchange; internal competitive selection"
+      },
+      "financial_coverage": "No tuition; stipend and travel support",
+      "deadline": "Fall and Spring",
+      "official_link": "https://unec.edu.az/en/admission/international-students/"
+    },
+    {
+      "id": "erasmus-uni-008",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Sapienza University of Rome, Italy",
+      "local_university": "UNEC",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Economics / Business / Management",
+      "requirements": {
+        "min_gpa": "91+",
+        "language": "B2/C1 English or host requirement",
+        "other": "CV, transcript, motivation letter, passport/ID"
+      },
+      "financial_coverage": "Tuition waiver, stipend and travel support",
+      "deadline": "Fall and Spring",
+      "official_link": "https://unec.edu.az/en/admission/international-students/"
+    },
+    {
+      "id": "erasmus-uni-009",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Polytechnic Institute of Bragança, Portugal",
+      "local_university": "BHOS",
+      "degree": "Master / Bachelor",
+      "field_of_study": "Engineering",
+      "requirements": {
+        "min_gpa": "80/100+ in some calls",
+        "language": "English proficiency; additional proof may be required by call",
+        "other": "E.g. CV, motivation letter, passport copy in some KA171 calls; eligibility of field and course year depends on program"
+      },
+      "financial_coverage": "Erasmus+ grant, tuition waiver, mobility support",
+      "deadline": "Varies by semester calls",
+      "official_link": "https://bhos.edu.az/en/page/120/erasmus"
+    },
+    {
+      "id": "erasmus-uni-010",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "University of Valladolid, Spain",
+      "local_university": "BHOS",
+      "degree": "Bachelor",
+      "field_of_study": "Process Automation and related engineering fields",
+      "requirements": {
+        "min_gpa": "By call; academic selection applied in BHOS Erasmus calls",
+        "language": "English or host's instruction language",
+        "other": "Eligible department for program required"
+      },
+      "financial_coverage": "Erasmus+ mobility grant and tuition waiver",
+      "deadline": "Fall / Spring calls",
+      "official_link": "https://bhos.edu.az/en/news/1733"
+    },
+    {
+      "id": "erasmus-uni-011",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "University of Alcalá, Spain",
+      "local_university": "BHOS",
+      "degree": "Bachelor",
+      "field_of_study": "Process Automation / Engineering",
+      "requirements": {
+        "min_gpa": "By call",
+        "language": "English or host university requirement",
+        "other": "Student department compatibility is the main criterion"
+      },
+      "financial_coverage": "Erasmus+ grant and tuition waiver",
+      "deadline": "Fall / Spring",
+      "official_link": "https://bhos.edu.az/en/news/1733"
+    },
+    {
+      "id": "erasmus-uni-012",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "University of West Attica, Greece",
+      "local_university": "BHOS",
+      "degree": "Bachelor",
+      "field_of_study": "Process Automation Engineering",
+      "requirements": {
+        "min_gpa": "Academic selection by call",
+        "language": "English",
+        "other": "Eligible department and internal selection for Erasmus+"
+      },
+      "financial_coverage": "Erasmus+ grant, tuition waiver",
+      "deadline": "Fall / Spring",
+      "official_link": "https://bhos.edu.az/kcfinder/upload/files/List%20of%20Universities%20%E2%80%93%20Erasmus%2B%20ICM.pdf"
+    },
+    {
+      "id": "erasmus-uni-013",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Koblenz University of Applied Sciences, Germany",
+      "local_university": "BEU",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Business / Engineering / IT",
+      "requirements": {
+        "min_gpa": "No single official threshold; internal selection applied",
+        "language": "Proficiency in instruction language",
+        "other": "Exchange and credit recognition via program and faculty approval"
+      },
+      "financial_coverage": "Erasmus+ mobility grant and tuition waiver",
+      "deadline": "Fall and Spring calls",
+      "official_link": "https://iro.beu.edu.az/az/page/erasmus-ka1-232"
+    },
+    {
+      "id": "erasmus-uni-014",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Sapienza University of Rome, Italy",
+      "local_university": "BEU",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Engineering / IT",
+      "requirements": {
+        "min_gpa": "Internal academic selection",
+        "language": "English or host requirement",
+        "other": "Faculty compatibility and pre-course recognition"
+      },
+      "financial_coverage": "Erasmus+ grant and tuition waiver",
+      "deadline": "Fall / Spring",
+      "official_link": "https://iro.beu.edu.az/az/page/erasmus-ka1-232"
+    },
+    {
+      "id": "erasmus-uni-015",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Polytechnic Institute of Bragança, Portugal",
+      "local_university": "BEU",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Engineering",
+      "requirements": {
+        "min_gpa": "Internal selection",
+        "language": "English",
+        "other": "Selection based on exchange quotas and department compatibility"
+      },
+      "financial_coverage": "Erasmus+ tuition waiver and grant",
+      "deadline": "Fall / Spring",
+      "official_link": "https://iro.beu.edu.az/az/page/erasmus-ka1-232"
+    },
+    {
+      "id": "erasmus-uni-016",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "University of Jaén, Spain",
+      "local_university": "BEU",
+      "degree": "Bachelor / Master / Staff mobility",
+      "field_of_study": "Engineering / Management / related fields",
+      "requirements": {
+        "min_gpa": "Internal selection",
+        "language": "English or Spanish/host requirement",
+        "other": "International week and mobility calls announced separately"
+      },
+      "financial_coverage": "Erasmus+ grant and tuition waiver",
+      "deadline": "By call",
+      "official_link": "https://iro.beu.edu.az/en/article/the-next-call-within-the-erasmus-program-1856"
+    },
+    {
+      "id": "erasmus-uni-017",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Sapienza University of Rome, Italy",
+      "local_university": "Khazar University",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Business / Social Sciences / Humanities / Engineering",
+      "requirements": {
+        "min_gpa": "85+",
+        "language": "English language certificate",
+        "other": "Must complete at least 1st year; no disciplinary penalties in last 6 months"
+      },
+      "financial_coverage": "Erasmus+ living grant around 800-900 EUR/month plus travel support and tuition waiver",
+      "deadline": "Fall / Spring calls",
+      "official_link": "https://international.khazar.org/erasmus/"
+    },
+    {
+      "id": "erasmus-uni-018",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Kozminski University, Poland",
+      "local_university": "Khazar University",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Business / Management",
+      "requirements": {
+        "min_gpa": "85+",
+        "language": "English certificate",
+        "other": "1st year complete, no disciplinary issues"
+      },
+      "financial_coverage": "Erasmus+ grant + tuition waiver",
+      "deadline": "Fall / Spring",
+      "official_link": "https://international.khazar.org/erasmus/"
+    },
+    {
+      "id": "erasmus-uni-019",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "University of Ljubljana, Slovenia",
+      "local_university": "Khazar University",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Social Sciences / Business / Humanities",
+      "requirements": {
+        "min_gpa": "85+",
+        "language": "English certificate",
+        "other": "At least first year finished"
+      },
+      "financial_coverage": "Erasmus+ tuition waiver and monthly grant",
+      "deadline": "Fall / Spring",
+      "official_link": "https://international.khazar.org/erasmus/"
+    },
+    {
+      "id": "erasmus-uni-020",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Middle East Technical University, Turkey",
+      "local_university": "Khazar University",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Engineering / IT / related fields",
+      "requirements": {
+        "min_gpa": "85+",
+        "language": "English certificate",
+        "other": "First year complete, no disciplinary rules violated"
+      },
+      "financial_coverage": "Erasmus+ or partner mobility support, tuition waiver",
+      "deadline": "Fall / Spring",
+      "official_link": "https://international.khazar.org/erasmus/"
+    },
+    {
+      "id": "erasmus-uni-021",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "University of Siegen, Germany",
+      "local_university": "ASOIU",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Engineering / IT / Management",
+      "requirements": {
+        "min_gpa": "75+",
+        "language": "Usually at least B2 English",
+        "other": "2nd and 3rd year Bachelors and 1st year Masters; good academic and disciplinary record"
+      },
+      "financial_coverage": "Tuition waiver and Erasmus+/exchange grants depending on program",
+      "deadline": "Usually opens in fall for next academic year",
+      "official_link": "https://asoiu.edu.az/ico"
+    },
+    {
+      "id": "erasmus-uni-022",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "University of Leicester, United Kingdom",
+      "local_university": "ASOIU",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Engineering / Management / related fields",
+      "requirements": {
+        "min_gpa": "75+",
+        "language": "B2 English",
+        "other": "Only for eligible courses and faculties; documents submitted online"
+      },
+      "financial_coverage": "Tuition waiver and grant opportunities depend on program",
+      "deadline": "Fall / Spring calls",
+      "official_link": "https://asoiu.edu.az/ico"
+    },
+    {
+      "id": "erasmus-uni-023",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Keele University, United Kingdom",
+      "local_university": "ASOIU",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Engineering / Social Sciences / Business",
+      "requirements": {
+        "min_gpa": "75+",
+        "language": "B2 English",
+        "other": "2nd and 3rd year Bachelors, 1st year Masters"
+      },
+      "financial_coverage": "Exchange grant and tuition waiver",
+      "deadline": "Fall / Spring",
+      "official_link": "https://asoiu.edu.az/ico"
+    },
+    {
+      "id": "erasmus-uni-024",
+      "source_type": "Erasmus+",
+      "program_name": "Erasmus+ Exchange Program",
+      "host_university": "Gdansk University, Poland",
+      "local_university": "ASOIU",
+      "degree": "Bachelor / Master",
+      "field_of_study": "Engineering / Management / Economics",
+      "requirements": {
+        "min_gpa": "75+",
+        "language": "B2 English",
+        "other": "Online document submission, motivation and academic compatibility considered"
+      },
+      "financial_coverage": "Tuition waiver and exchange support",
+      "deadline": "Fall / Spring",
+      "official_link": "https://asoiu.edu.az/ico"
+    }
+  ],
+  "affordable_eu_programs": [
+    {
+      "id": "studyportals-eu-001",
+      "source_type": "Study Abroad",
+      "program_name": "Computer Science",
+      "host_university": "University of Bonn, Germany",
+      "local_university": "All",
+      "degree": "Master",
+      "field_of_study": "IT",
+      "requirements": {
+        "min_gpa": "No official minimum GPA specified",
+        "language": "TOEFL / IELTS / CAE required; separate certificate may be asked for some countries even if bachelor was in English",
+        "other": "Eligible bachelor background; documents uploaded via portal"
+      },
+      "financial_coverage": "Free (no tuition); only semester contribution paid",
+      "deadline": "May 15, 2026 - June 1, 2026 for 2026/2027 winter semester (non-EEA)",
+      "official_link": "https://www.informatik.uni-bonn.de/en/studies/master-programs/master-program-application"
+    },
+    {
+      "id": "studyportals-eu-002",
+      "source_type": "Study Abroad",
+      "program_name": "Cyber Security",
+      "host_university": "University of Bonn, Germany",
+      "local_university": "All",
+      "degree": "Master",
+      "field_of_study": "IT / Cybersecurity",
+      "requirements": {
+        "min_gpa": "No official minimum GPA specified",
+        "language": "TOEFL / IELTS / CAE",
+        "other": "Eligible computer science background and official online application"
+      },
+      "financial_coverage": "Free; only semester contribution",
+      "deadline": "May 15, 2026 - June 1, 2026 for 2026/2027 winter semester (non-EEA)",
+      "official_link": "https://www.informatik.uni-bonn.de/en/studies/master-programs/master-program-application"
+    },
+    {
+      "id": "studyportals-eu-003",
+      "source_type": "Study Abroad",
+      "program_name": "Artificial Intelligence",
+      "host_university": "University of Bonn, Germany",
+      "local_university": "All",
+      "degree": "Master",
+      "field_of_study": "IT / Artificial Intelligence",
+      "requirements": {
+        "min_gpa": "No official minimum GPA specified",
+        "language": "TOEFL / IELTS / CAE",
+        "other": "Program start planned for October 1, 2026; eligible bachelor background required"
+      },
+      "financial_coverage": "Free; only semester contribution",
+      "deadline": "May 15, 2026 - June 1, 2026 for 2026/2027 winter semester (non-EEA)",
+      "official_link": "https://www.informatik.uni-bonn.de/en/studies/master-programs/master-program-application"
+    },
+    {
+      "id": "studyportals-eu-004",
+      "source_type": "Study Abroad",
+      "program_name": "Data Science",
+      "host_university": "Sapienza University of Rome, Italy",
+      "local_university": "All",
+      "degree": "Master",
+      "field_of_study": "IT / Data Science",
+      "requirements": {
+        "min_gpa": "No official minimum GPA specified",
+        "language": "Taught in English; pre-admission requirements apply per program",
+        "other": "Eligible bachelor background; international pre-selection and pre-enrolment stage"
+      },
+      "financial_coverage": "Very cheap: general bachelor/master tuition range at Sapienza approx. 300-1500 EUR/year; regional support possible",
+      "deadline": "Non-EU application window: December 22, 2025 - May 15, 2026",
+      "official_link": "https://corsidilaurea.uniroma1.it/en/course/33519/quality"
+    },
+    {
+      "id": "studyportals-eu-005",
+      "source_type": "Study Abroad",
+      "program_name": "Data Science",
+      "host_university": "Vilnius University, Lithuania",
+      "local_university": "All",
+      "degree": "Master",
+      "field_of_study": "IT / Data Science",
+      "requirements": {
+        "min_gpa": "No official minimum GPA specified",
+        "language": "IELTS Academic 6.5+ / TOEFL iBT 81+ / equivalent B2",
+        "other": "Calculus, Matrix Algebra, Probability, Statistics and Informatics background; remote motivation interview if needed; 2 recommendation letters and motivation letter"
+      },
+      "financial_coverage": "Standard tuition fee 6000 EUR/year, but full tuition fee waiver competition exists for non-EU",
+      "deadline": "April 1, 2026 for tuition fee waiver application; admission period before academic year start",
+      "official_link": "https://www.vu.lt/en/studies/master-studies/data-science"
+    },
+    {
+      "id": "studyportals-eu-006",
+      "source_type": "Study Abroad",
+      "program_name": "Master's Programme in Women’s and Gender Studies (GEMMA)",
+      "host_university": "University of Lodz, Poland",
+      "local_university": "All",
+      "degree": "Master",
+      "field_of_study": "Humanities / Social Sciences",
+      "requirements": {
+        "min_gpa": "No official minimum GPA specified",
+        "language": "Ability to work fluently in English",
+        "other": "Relevant bachelor's degree and online apply stage"
+      },
+      "financial_coverage": "Very cheap: 2000 EUR/year",
+      "deadline": "Approx. spring-summer admission period; when official apply portal active",
+      "official_link": "https://www.uni.lodz.pl/en/ma-masters-degree"
+    },
+    {
+      "id": "studyportals-eu-007",
+      "source_type": "Study Abroad",
+      "program_name": "Economics",
+      "host_university": "Sapienza University of Rome, Italy",
+      "local_university": "All",
+      "degree": "Master",
+      "field_of_study": "Economics",
+      "requirements": {
+        "min_gpa": "No official minimum GPA specified",
+        "language": "English or requirements as per program's instruction language",
+        "other": "Pre-selection and Universitaly pre-enrolment process"
+      },
+      "financial_coverage": "Very cheap: general bachelor/master tuition range at Sapienza approx. 300-1500 EUR/year",
+      "deadline": "December 22, 2025 - May 15, 2026 for non-EU",
+      "official_link": "https://www.uniroma1.it/en/admissions2024"
+    },
+    {
+      "id": "studyportals-eu-008",
+      "source_type": "Study Abroad",
+      "program_name": "Statistics and Decision Support",
+      "host_university": "Sapienza University of Rome, Italy",
+      "local_university": "All",
+      "degree": "Master",
+      "field_of_study": "Statistics / Data / Economics",
+      "requirements": {
+        "min_gpa": "No official minimum GPA specified",
+        "language": "Requirement per English or program's instruction language",
+        "other": "Eligible mathematical/statistical background and pre-selection process"
+      },
+      "financial_coverage": "Very cheap: approx. 300-1500 EUR/year",
+      "deadline": "December 22, 2025 - May 15, 2026 for non-EU",
+      "official_link": "https://www.uniroma1.it/en/admissions2024"
+    },
+    {
+      "id": "studyportals-eu-009",
+      "source_type": "Study Abroad",
+      "program_name": "Computer Science",
+      "host_university": "University of Lodz, Poland",
+      "local_university": "All",
+      "degree": "Master",
+      "field_of_study": "IT",
+      "requirements": {
+        "min_gpa": "No official minimum GPA specified",
+        "language": "Level suitable for English instruction",
+        "other": "Eligible computer science background"
+      },
+      "financial_coverage": "Low cost, but above limit: 3000 EUR/year",
+      "deadline": "Approx. spring-summer admission period",
+      "official_link": "https://www.uni.lodz.pl/en/ma-masters-degree"
+    },
+    {
+      "id": "studyportals-eu-010",
+      "source_type": "Study Abroad",
+      "program_name": "English Studies",
+      "host_university": "University of Lodz, Poland",
+      "local_university": "All",
+      "degree": "Master",
+      "field_of_study": "Humanities / Language and Literature",
+      "requirements": {
+        "min_gpa": "No official minimum GPA specified",
+        "language": "High level English proficiency",
+        "other": "Eligible bachelor's preparation"
+      },
+      "financial_coverage": "Low cost, but near limit: 2200 EUR/year",
+      "deadline": "Approx. spring-summer admission period",
+      "official_link": "https://www.uni.lodz.pl/en/ma-masters-degree"
+    }
+  ]
+}

@@ -1,11 +1,29 @@
-# Backend Server - API 
+# Backend Server - API
 
-Bura gələcəkdə Node/Express.js (və ya başqa bir texnologiya) API kodları yazılacaq.
+Aktiv backend faylı: `backend/app.js`
 
-## Qovluq strukturu
-- `controllers/`
-- `models/`
-- `routes/`
-- `app.js`
+Bu server:
+- `data.json` faylını oxuyur
+- `frontend/` qovluğunu static olaraq serve edir
+- aşağıdakı API endpoint-lərini verir:
 
-Gələcəkdə "Frontend" ilə bu qovluqdakı RESTful API xəbərləşəcək.
+`GET /api/health`
+`GET /api/home`
+`GET /api/data`
+`GET /api/scholarships`
+`GET /api/erasmus`
+`GET /api/programs`
+
+## İşə salmaq
+
+Repo kökündə:
+
+```bash
+npm start
+```
+
+Sonra brauzerdə aç:
+
+```bash
+http://127.0.0.1:3000
+```

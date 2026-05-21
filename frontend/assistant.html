@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath AZ | AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="container">
+                <div class="navbar panel">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <span class="brand-name">EduPath AZ</span>
+                    </a>
+                    <button class="mobile-toggle" type="button" data-mobile-toggle aria-label="Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="nav-center">
+                        <nav class="nav-links">
+                            <a href="index" data-i18n="nav_home">Home</a>
+                            <a href="universities" data-i18n="nav_universities">Universities</a>
+                            <a href="scholarships" data-i18n="nav_scholarships">Scholarships</a>
+                            <a href="erasmus" data-i18n="nav_erasmus">Erasmus</a>
+                            <a href="about" data-i18n="nav_about">About</a>
+                        </nav>
+                    </div>
+                    <div class="nav-actions">
+                        <div class="lang-selector" id="lang-switcher">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>AZ</span>
+                            <i class="fa-solid fa-chevron-down fa-xs"></i>
+                            <div class="lang-dropdown">
+                                <div onclick="i18n.setLanguage('az')">AZ</div>
+                                <div onclick="i18n.setLanguage('en')">EN</div>
+                            </div>
+                        </div>
+                        <div class="nav-divider"></div>
+                        <a class="btn btn-light btn-md" href="login" data-i18n="nav_signin">Sign In / Up</a>
+                        <a class="avatar" href="assistant">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="User">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="section">
+            <div class="container panel chat-layout">
+                <aside class="profile-sidebar">
+                    <div class="profile-head">
+                        <h2 class="profile-title" data-i18n="profile_title">Tələbə Profili</h2>
+                    </div>
+                    <p class="muted" data-i18n="profile_desc">EduBot bu məlumatları əsas götürərək sənə ən uyğun proqramları seçir.</p>
+
+                    <div class="profile-stats" data-ai-profile>
+                        <div class="profile-stat"><span><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="profile_gpa">Akademik Ortalama (GPA)</span></span><strong data-profile-gpa>92</strong></div>
+                        <div class="profile-stat"><span><i class="fa-solid fa-globe"></i> <span data-i18n="profile_lang">Dil Sertifikatı</span></span><strong data-profile-language>IELTS 7.5</strong></div>
+                        <div class="profile-stat"><span><i class="fa-regular fa-file-lines"></i> <span data-i18n="profile_field">İxtisas</span></span><strong data-profile-field>Kompüter Elmləri</strong></div>
+                        <div class="profile-stat"><span><i class="fa-solid fa-earth-europe"></i> <span data-i18n="profile_countries">Hədəf Ölkələr</span></span><strong data-profile-countries>Almaniya, Hollandiya</strong></div>
+                        <div class="profile-stat"><span><i class="fa-solid fa-wallet"></i> <span data-i18n="profile_budget">Maksimum Büdcə</span></span><strong data-profile-budget>15000 EUR / illik</strong></div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h4 data-i18n="uploaded_docs">Yüklənmiş sənədlər</h4>
+                        <div class="doc-tags">
+                            <span class="doc-tag">CV.pdf</span>
+                            <span class="doc-tag">Transcript.pdf</span>
+                            <span class="doc-tag">Passport.jpg</span>
+                            <span class="doc-tag add" data-i18n="add_doc">+ Əlavə et</span>
+                        </div>
+                    </div>
+
+                    <div class="advice-box">
+                        <h4 data-i18n="ai_advice_title">AI Məsləhəti</h4>
+                        <p data-ai-advice data-i18n="ai_advice_loading">Profilinə əsasən AI məsləhəti hazırlanır...</p>
+                    </div>
+                </aside>
+
+                <section class="chat-main">
+                    <div class="chat-topbar">
+                        <div class="chat-titlebar">
+                            <a href="program-detail.html"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="back">Geri qayıt</span></a>
+                            <span class="nav-divider"></span>
+                            <span class="live-dot"></span>
+                            <span>AI Köməkçi — EduBot</span>
+                        </div>
+                        <div class="nav-actions">
+                            <button class="btn btn-light btn-md" type="button" data-i18n="save_chat">Söhbəti yadda saxla</button>
+                            <button class="btn btn-light btn-md" type="button" data-chat-clear data-i18n="filter_clear">Təmizlə</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-stream" data-chat-stream>
+                        <div class="bubble-row">
+                            <div class="bubble-avatar">
+                                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Bot">
+                            </div>
+                            <div class="bubble" data-ai-summary data-i18n="ai_summary_loading">Salam! Profilinə əsasən AI analiz hazırlanır...</div>
+                        </div>
+
+                        <div class="recommendation-row" data-ai-recommendations></div>
+
+                        <div class="checklist-card panel" data-ai-checklist-card>
+                            <h4><i class="fa-regular fa-circle-check"></i> <span data-i18n="checklist_title">Müraciət Check-listi</span></h4>
+                            <div class="check-items" data-ai-checklist></div>
+                            <a class="btn btn-primary btn-lg" href="universities.html" data-i18n="all_programs_btn">Bütün proqramlara bax</a>
+                        </div>
+
+                        <div class="assistant-card panel">
+                            <p data-ai-followup data-i18n="ai_followup_loading">AI sənədlər və strategiya üzrə əlavə məsləhət hazırlayır...</p>
+                        </div>
+                    </div>
+
+                    <div class="suggestions-bar">
+                        <button type="button" data-suggestion data-i18n="suggest_1">Daha çox təqaüd variantı?</button>
+                        <button type="button" data-suggestion data-i18n="suggest_2">Viza sənədləri nələrdir?</button>
+                        <button type="button" data-suggestion data-i18n="suggest_3">Mənə ən uyğun ölkə hansıdır?</button>
+                        <button type="button" data-suggestion data-i18n="suggest_4">Pulsuz proqramları göstər</button>
+                    </div>
+
+                    <div class="chat-compose">
+                        <div class="message-input">
+                            <i class="fa-solid fa-paperclip"></i>
+                            <input type="text" placeholder="Mesajınızı bura yazın..." data-chat-input data-i18n="chat_placeholder">
+                        </div>
+                        <button class="btn btn-primary send-btn" type="button" data-chat-send><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+
+                    <div class="chat-footer-note" data-i18n="chat_note">EduBot bəzən yanlış məlumat verə bilər. Rəsmi sənədləri həmişə universitet portalından yoxlayın.</div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
