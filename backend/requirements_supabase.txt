@@ -1,0 +1,12 @@
+# EduPath AZ - Supabase PostgreSQL Backend Dependencies
+# Use this instead of requirements.txt when using main_supabase.py
+
+fastapi
+uvicorn
+python-dotenv
+httpx
+jinja2
+python-multipart
+asyncpg
+passlib[bcrypt]
+python-jose[cryptography]
