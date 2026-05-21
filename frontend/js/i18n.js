@@ -146,6 +146,8 @@ const translations = {
         "about_assistant_desc": "Universitet seçimi, təqaüd uyğunluğu və viza sənədləri barədə suallara eyni pəncərədə sürətli cavab verir.",
         "footer_about": "Xaricdə təhsil yolunda sizin ən yaxın köməkçiniz.",
         "nav_signin": "Giriş / Qeydiyyat",
+        "nav_profile": "Profil",
+        "nav_logout": "Çıxış",
         "country_germany": "Almaniya",
         "country_italy": "İtaliya",
         "country_poland": "Polşa",
@@ -155,6 +157,10 @@ const translations = {
         "degree_bachelor": "Bakalavr",
         "degree_master": "Magistr",
         "degree_phd": "PhD",
+        "ielts_55": "5.5+",
+        "ielts_60": "6.0+",
+        "ielts_65": "6.5+",
+        "ielts_70": "7.0+",
         "footer_tagline": "AI ilə xaricdə təhsil yolunu asanlaşdırırıq.",
         "footer_quick_links": "Sürətli Keçidlər",
         "footer_contact": "Əlaqə",
@@ -307,6 +313,8 @@ const translations = {
         "about_assistant_desc": "Provides quick answers to questions about university selection, scholarship eligibility, and visa documents in the same window.",
         "footer_about": "Your closest assistant on the path to education abroad.",
         "nav_signin": "Sign In / Up",
+        "nav_profile": "Profile",
+        "nav_logout": "Logout",
         "country_germany": "Germany",
         "country_italy": "Italy",
         "country_poland": "Poland",
@@ -316,6 +324,10 @@ const translations = {
         "degree_bachelor": "Bachelor",
         "degree_master": "Master",
         "degree_phd": "PhD",
+        "ielts_55": "5.5+",
+        "ielts_60": "6.0+",
+        "ielts_65": "6.5+",
+        "ielts_70": "7.0+",
         "footer_tagline": "Simplifying study abroad with AI.",
         "footer_quick_links": "Quick Links",
         "footer_contact": "Contact",
@@ -354,7 +366,9 @@ class I18n {
         this.lang = lang;
         localStorage.setItem("lang", lang);
         this.applyTranslations();
-        window.location.reload(); 
+        
+        // Custom events for pages that need to reload data (like assistant)
+        window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang } }));
     }
 
     t(key) {
@@ -373,10 +387,9 @@ class I18n {
         });
         
         document.documentElement.lang = this.lang;
-        const langDisplay = document.querySelector(".lang-selector span");
-        if (langDisplay) {
-            langDisplay.textContent = this.lang.toUpperCase();
-        }
+        document.querySelectorAll(".lang-selector span").forEach(display => {
+            display.textContent = this.lang.toUpperCase();
+        });
     }
 }
 

@@ -93,6 +93,14 @@ document.addEventListener("DOMContentLoaded", () => {
     setupAssistantPage();
     setupProgramDetailPage();
     checkAuthStatus();
+
+    // Listen for language changes to refresh dynamic content
+    window.addEventListener('languageChanged', () => {
+        renderScholarships();
+        renderErasmus();
+        setupProgramsPage();
+        setupAssistantPage();
+    });
 });
 
 function getToken() {
@@ -106,28 +114,58 @@ function getAuthHeaders() {
 
 async function checkAuthStatus() {
     const token = getToken();
-    const navActions = document.querySelector(".nav-actions");
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+    
+    const navActions = header.querySelector(".nav-actions");
     if (!navActions) return;
+
+    const signInBtn = navActions.querySelector('[data-i18n="nav_signin"]');
+    const navDivider = navActions.querySelector(".nav-divider");
+    const avatar = navActions.querySelector(".avatar");
 
     if (token) {
         try {
             const response = await fetch("/auth/me", { headers: getAuthHeaders() });
             if (response.ok) {
                 const user = await response.json();
-                // Update UI for logged in user
-                const signInBtn = navActions.querySelector('[data-i18n="nav_signin"]');
-                if (signInBtn) signInBtn.style.display = "none";
                 
-                const avatar = navActions.querySelector(".avatar");
+                // 1. Hide Login Button and Divider
+                if (signInBtn) signInBtn.style.display = "none";
+                if (navDivider) navDivider.style.display = "none";
+                
+                // 2. Show Avatar/Profile Icon
                 if (avatar) {
                     avatar.style.display = "flex";
-                    avatar.href = "assistant"; // Or a dedicated profile page
+                    avatar.innerHTML = '<i class="fa-solid fa-user"></i>';
+                    avatar.href = "assistant";
                 }
+                
+                // 3. Add/Update Logout Button
+                let authLinks = navActions.querySelector(".auth-links");
+                if (!authLinks) {
+                    authLinks = document.createElement("div");
+                    authLinks.className = "auth-links";
+                    navActions.insertBefore(authLinks, avatar || null);
+                }
+                
+                authLinks.innerHTML = `
+                    <a href="#" class="logout-link" data-i18n="nav_logout">Çıxış</a>
+                `;
+                
+                const logoutBtn = authLinks.querySelector(".logout-link");
+                logoutBtn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    localStorage.removeItem("token");
+                    window.location.href = "index";
+                });
+
+                // Translate new elements
+                 if (window.i18n) window.i18n.applyTranslations();
 
                 // If we are in assistant page, update profile UI
                 updateAssistantProfileUI(user.profile);
             } else {
-                // Token invalid
                 localStorage.removeItem("token");
                 showGuestUI();
             }
@@ -141,11 +179,20 @@ async function checkAuthStatus() {
 }
 
 function showGuestUI() {
-    const navActions = document.querySelector(".nav-actions");
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+    
+    const navActions = header.querySelector(".nav-actions");
     if (!navActions) return;
+
+    const authLinks = navActions.querySelector(".auth-links");
+    if (authLinks) authLinks.remove();
 
     const signInBtn = navActions.querySelector('[data-i18n="nav_signin"]');
     if (signInBtn) signInBtn.style.display = "inline-flex";
+    
+    const navDivider = navActions.querySelector(".nav-divider");
+    if (navDivider) navDivider.style.display = "block";
     
     const avatar = navActions.querySelector(".avatar");
     if (avatar) avatar.style.display = "none";
@@ -236,12 +283,40 @@ async function handleProfileUpdate(e) {
         });
 
         if (response.ok) {
-            alert('Profil yeniləndi!');
-            window.location.reload();
+            showToast(window.i18n ? window.i18n.t("profile_updated") : "Profil yeniləndi!", "success");
+            setTimeout(() => window.location.reload(), 1500);
+        } else {
+            showToast("Xəta baş verdi", "error");
         }
     } catch (error) {
         console.error("Profile update failed", error);
+        showToast("Xəta baş verdi", "error");
     }
+}
+
+function showToast(message, type = "success") {
+    // Remove existing toast if any
+    const existing = document.querySelector(".toast-notification");
+    if (existing) existing.remove();
+
+    const toast = document.createElement("div");
+    toast.className = `toast-notification ${type}`;
+    toast.innerHTML = `
+        <div class="toast-content">
+            <i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    document.body.appendChild(toast);
+
+    // Trigger animation
+    setTimeout(() => toast.classList.add("show"), 10);
+
+    // Auto remove
+    setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
 }
 
 function showProfileEditForm() {
@@ -285,11 +360,20 @@ function showProfileEditForm() {
     if (window.i18n) window.i18n.applyTranslations();
 }
 
-async function fetchJson(url) {
+async function fetchJson(url, options = {}) {
     const lang = localStorage.getItem("lang") || "az";
     const separator = url.includes("?") ? "&" : "?";
-    const finalUrl = `${url}${separator}lang=${lang}`;
-    const response = await fetch(finalUrl);
+    // Avoid double lang param if already present
+    const finalUrl = url.includes("lang=") ? url : `${url}${separator}lang=${lang}`;
+    
+    const fetchOptions = {
+        ...options,
+        headers: {
+            ...options.headers
+        }
+    };
+
+    const response = await fetch(finalUrl, fetchOptions);
     if (!response.ok) {
         throw new Error(`Request failed: ${response.status}`);
     }
@@ -297,14 +381,17 @@ async function fetchJson(url) {
     return response.json();
 }
 
-async function postJson(url, payload) {
+async function postJson(url, payload, options = {}) {
     const lang = localStorage.getItem("lang") || "az";
     const separator = url.includes("?") ? "&" : "?";
-    const finalUrl = `${url}${separator}lang=${lang}`;
+    const finalUrl = url.includes("lang=") ? url : `${url}${separator}lang=${lang}`;
+    
     const response = await fetch(finalUrl, {
         method: "POST",
+        ...options,
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            ...options.headers
         },
         body: JSON.stringify(payload)
     });
@@ -314,6 +401,13 @@ async function postJson(url, payload) {
     }
 
     return response.json();
+}
+
+function getScoreColor(score) {
+    if (score >= 85) return "#cbff12"; // Lime green
+    if (score >= 70) return "#f59e0b"; // Orange/Yellow
+    if (score >= 50) return "#3498db"; // Blue
+    return "#ff7675"; // Red
 }
 
 function escapeHtml(value) {
@@ -326,7 +420,10 @@ function escapeHtml(value) {
 }
 
 function getDetailUrl(item) {
-    return `program-detail?id=${encodeURIComponent(item.id)}`;
+    // Include current search filters in the detail link to keep guest scoring consistent
+    const currentParams = new URLSearchParams(window.location.search);
+    currentParams.set("id", item.id);
+    return `program-detail?${currentParams.toString()}`;
 }
 
 function formatAiText(text) {
@@ -452,7 +549,7 @@ function renderAssistantRecommendations(payload) {
     recommendations.innerHTML = (payload.recommendations || [])
         .map((item) => {
             const score = item.match_score || 0;
-            const scoreColor = score >= 80 ? "#cbff12" : score >= 60 ? "#f59e0b" : "#ff7675";
+            const scoreColor = getScoreColor(score);
             return `
                 <article class="recommend-card panel horizontal-card">
                     <div class="card-thumb">${escapeHtml(item.host_university.slice(0, 2).toUpperCase())}</div>
@@ -490,9 +587,7 @@ async function setupAssistantPage() {
     const stream = document.querySelector("[data-chat-stream]");
     if (!stream) return;
 
-    // Reset stream
-    stream.innerHTML = "";
-
+    const lang = localStorage.getItem("lang") || "az";
     let profile = null;
     const token = getToken();
 
@@ -513,8 +608,11 @@ async function setupAssistantPage() {
         profile = getAssistantProfile() || {};
     }
 
+    // Clear stream for fresh render (especially on language change)
+    stream.innerHTML = "";
+
     // Add initial bot greeting
-    appendBotBubble(i18n.translations[i18n.currentLang].ai_summary_loading || "Salam! Profilinə əsasən AI analiz hazırlanır...");
+    appendBotBubble(window.i18n ? window.i18n.t("ai_summary_loading") : "Salam! Profilinə əsasən AI analiz hazırlanır...");
 
     if (!profile || (!profile.gpa && !profile.language)) {
         return;
@@ -525,19 +623,16 @@ async function setupAssistantPage() {
         if (status.lastError) {
             console.warn("AI status:", status.lastError.message);
         }
-        const payload = await postJson("/api/ai/recommendations", { profile });
+        const payload = await postJson(`/api/ai/recommendations?lang=${lang}`, { profile });
         renderAssistantRecommendations(payload);
     } catch (error) {
         console.error("Failed to load AI recommendations", error);
         renderAssistantRecommendations({
             summary: buildClientSideAssistantFallback(profile),
-            advice: "Server AI servisi əlçatan olmadıqda sistem lokal data əsasında tövsiyə verir.",
-            checklist: [
-                "3 uyğun proqram seç",
-                "CV və transcript hazırla",
-                "Motivasiya məktubu yaz",
-                "Rəsmi deadline-ları yoxla"
-            ],
+            advice: lang === "en" ? "System provides local recommendations when AI is unavailable." : "Server AI servisi əlçatan olmadıqda sistem lokal data əsasında tövsiyə verir.",
+            checklist: lang === "en" ? 
+                ["Select 3 matching programs", "Prepare CV and transcript", "Write motivation letter", "Check official deadlines"] :
+                ["3 uyğun proqram seç", "CV və transcript hazırla", "Motivasiya məktubu yaz", "Rəsmi deadline-ları yoxla"],
             recommendations: []
         });
     }
@@ -570,6 +665,7 @@ async function setupAssistantPage() {
 async function sendAssistantMessage() {
     const input = document.querySelector("[data-chat-input]");
     const stream = document.querySelector("[data-chat-stream]");
+    const lang = localStorage.getItem("lang") || "az";
     const profile = getAssistantProfile();
 
     if (!input || !stream || !profile || !input.value.trim()) {
@@ -581,7 +677,7 @@ async function sendAssistantMessage() {
     input.value = "";
 
     try {
-        const payload = await postJson("/api/ai/chat", { message, profile });
+        const payload = await postJson(`/api/ai/chat?lang=${lang}`, { message, profile });
         const answer = payload.answer || "Cavab hazırdır.";
         appendBotBubble(
             payload.source === "fallback"
@@ -601,11 +697,11 @@ async function renderScholarships() {
     }
 
     try {
-        const scholarships = await fetchJson("/api/scholarships");
+        const scholarships = await fetchJson("/api/scholarships", { headers: getAuthHeaders() });
         grid.innerHTML = scholarships
             .map((item) => {
-                const score = item.match_score || Math.floor(Math.random() * (98 - 75 + 1)) + 75;
-                const scoreColor = score >= 90 ? "#cbff12" : score >= 80 ? "#f59e0b" : "#ff7675";
+                const score = item.match_score || 85;
+                const scoreColor = getScoreColor(score);
                 return `
                     <article class="service-card panel compact-card">
                         <div class="program-card-top">
@@ -613,7 +709,7 @@ async function renderScholarships() {
                             <div class="match-pill" style="background: ${scoreColor}; color: #101321; border: none;"><i class="fa-solid fa-award"></i> ${score}% Uyğunluq</div>
                         </div>
                         <div class="program-meta">
-                            <span class="mini-pill"><i class="fa-solid fa-location-dot"></i> Almaniya</span>
+                            <span class="mini-pill"><i class="fa-solid fa-location-dot"></i> Beynəlxalq</span>
                             <span class="mini-pill"><i class="fa-solid fa-graduation-cap"></i> ${escapeHtml(item.degree)}</span>
                         </div>
                         <h3>${escapeHtml(item.program_name)}</h3>
@@ -641,15 +737,16 @@ async function renderErasmus() {
     }
 
     try {
-        const programs = await fetchJson("/api/erasmus");
+        const programs = await fetchJson("/api/erasmus", { headers: getAuthHeaders() });
         grid.innerHTML = programs
             .map((item, index) => {
-                const score = 80 + Math.floor(Math.random() * 15);
+                const score = item.match_score || 85;
+                const scoreColor = score >= 90 ? "#cbff12" : score >= 80 ? "#f59e0b" : "#ff7675";
                 return `
                     <article class="program-card panel compact-card">
                         <div class="program-card-top">
                             <div class="program-thumb program-thumb-icon"><i class="fa-solid fa-building-columns"></i></div>
-                            <div class="match-pill" style="background: #cbff12; color: #101321; border: none;"><i class="fa-solid fa-award"></i> ${score}% Uyğunluq</div>
+                            <div class="match-pill" style="background: ${scoreColor}; color: #101321; border: none;"><i class="fa-solid fa-award"></i> ${score}% Uyğunluq</div>
                         </div>
                         <div class="program-meta">
                             <span class="mini-pill"><i class="fa-solid fa-location-dot"></i> Avropa</span>
@@ -706,7 +803,7 @@ function renderProgramsGrid(programs, options = {}) {
 
     grid.innerHTML = programs
         .map((item) => {
-            const score = item.match_score || Math.floor(Math.random() * (98 - 65 + 1)) + 65;
+            const score = item.match_score || 85;
             const scoreColor = score >= 90 ? "#cbff12" : score >= 80 ? "#f59e0b" : "#ff7675";
             return `
                 <article class="program-card panel compact-card">
@@ -803,32 +900,38 @@ function buildFundingNotes(item, type) {
 
 async function setupProgramDetailPage() {
     const titleNode = document.querySelector("[data-detail-title]");
-    if (!titleNode) {
-        return;
-    }
+    if (!titleNode) return;
 
-    const id = new URLSearchParams(window.location.search).get("id");
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const lang = localStorage.getItem("lang") || "az";
     if (!id) {
-        titleNode.textContent = "Detallar tapılmadı";
+        titleNode.textContent = lang === 'en' ? "Details not found" : "Detallar tapılmadı";
         return;
     }
 
     try {
-        const payload = await fetchJson(`/api/detail?id=${encodeURIComponent(id)}`);
+        // Pass current filters from URL to the detail API to ensure consistent guest scoring
+        const payload = await fetchJson(`/api/detail?${params.toString()}`, {
+            headers: getAuthHeaders()
+        });
         const item = payload.item;
         const type = payload.type;
+        const backendMatchScore = payload.match_score;
+        const subScores = payload.sub_scores;
 
         document.title = `EduPath AZ | ${item.program_name}`;
         titleNode.textContent = item.program_name;
+        
         document.querySelector("[data-detail-subline]").innerHTML = `
             <span><i class="fa-solid fa-location-dot"></i> ${escapeHtml(item.host_university)}</span>
             <span>•</span>
             <span>${escapeHtml(item.degree)} / ${escapeHtml(item.field_of_study)}</span>
         `;
         document.querySelector("[data-detail-breadcrumb]").innerHTML = `
-            <a href="index">Ana Səhifə</a>
+            <a href="index">${window.i18n ? window.i18n.t("nav_home") : "Ana Səhifə"}</a>
             <i class="fa-solid fa-chevron-right fa-xs"></i>
-            <a href="${type === "erasmus" ? "erasmus" : type === "scholarship" ? "scholarships" : "universities"}">${type === "erasmus" ? "Erasmus" : type === "scholarship" ? "Scholarships" : "Universities"}</a>
+            <a href="${type === "erasmus" ? "erasmus" : type === "scholarship" ? "scholarships" : "universities"}">${window.i18n ? window.i18n.t("nav_" + (type === "erasmus" ? "erasmus" : type === "scholarship" ? "scholarships" : "universities")) : type}</a>
             <i class="fa-solid fa-chevron-right fa-xs"></i>
             <span>${escapeHtml(item.program_name)}</span>
         `;
@@ -837,34 +940,121 @@ async function setupProgramDetailPage() {
             <span class="mini-pill"><i class="fa-solid fa-book-open"></i> ${escapeHtml(item.field_of_study)}</span>
             <span class="mini-pill"><i class="fa-solid fa-calendar"></i> ${escapeHtml(item.deadline)}</span>
         `;
-        document.querySelector("[data-detail-overview]").textContent = `${item.program_name} üçün əsas məlumatlar burada toplanıb. Host: ${item.host_university}. Maliyyə: ${item.financial_coverage}. Tələblər və rəsmi müraciət keçidi aşağıdadır.`;
+        document.querySelector("[data-detail-overview]").textContent = `${item.program_name}. Host: ${item.host_university}. ${item.financial_coverage}.`;
+        
         renderDetailList(document.querySelector("[data-detail-highlights]"), [
             `Host: ${item.host_university}`,
-            `Səviyyə: ${item.degree}`,
-            `Sahə: ${item.field_of_study}`
+            `${lang === 'en' ? 'Degree' : 'Səviyyə'}: ${item.degree}`,
+            `${lang === 'en' ? 'Field' : 'Sahə'}: ${item.field_of_study}`
         ], "fa-solid fa-check");
+        
         renderDetailList(document.querySelector("[data-detail-requirements]"), buildDetailRequirements(item), "fa-solid fa-circle-check");
         renderDetailList(document.querySelector("[data-detail-process]"), buildDetailProcess(type), "fa-solid fa-arrow-right");
         renderDetailList(document.querySelector("[data-detail-funding]"), buildFundingNotes(item, type), "fa-solid fa-wallet");
         renderDetailList(document.querySelector("[data-detail-notes]"), [
             `Deadline: ${item.deadline}`,
-            "Rəsmi müraciət üçün sağ hissədəki keçiddən istifadə et",
-            "Submit etməzdən əvvəl bütün şərtləri rəsmi səhifədə yenidən yoxla"
+            lang === 'en' ? "Use the link on the right for official application" : "Rəsmi müraciət üçün sağ hissədəki keçiddən istifadə et",
+            lang === 'en' ? "Re-check all terms on the official page before submitting" : "Submit etməzdən əvvəl bütün şərtləri rəsmi səhifədə yenidən yoxla"
         ], "fa-solid fa-note-sticky");
-        document.querySelector("[data-detail-score]").textContent = type === "erasmus" ? "86%" : type === "scholarship" ? "91%" : "89%";
-        document.querySelector("[data-detail-score-label]").textContent = type === "erasmus" ? "Mübadilə üçün yaxşı seçim" : "Güclü uyğunluq";
+
+        // Match Score Display
+        const scoreValue = backendMatchScore !== null ? backendMatchScore : (type === "erasmus" ? 86 : type === "scholarship" ? 91 : 89);
+        
+        let scoreLabel = "";
+        let scoreColor = "";
+        
+        if (scoreValue >= 85) {
+            scoreLabel = lang === 'en' ? "Strong match" : "Güclü uyğunluq";
+            scoreColor = "#cbff12"; // Lime green
+        } else if (scoreValue >= 70) {
+            scoreLabel = lang === 'en' ? "Good match" : "Yaxşı uyğunluq";
+            scoreColor = "#f59e0b"; // Orange/Yellow
+        } else if (scoreValue >= 50) {
+            scoreLabel = lang === 'en' ? "Fair match" : "Orta uyğunluq";
+            scoreColor = "#3498db"; // Blue
+        } else {
+            scoreLabel = lang === 'en' ? "Low match" : "Aşağı uyğunluq";
+            scoreColor = "#ff7675"; // Red
+        }
+
+        const scoreEl = document.querySelector("[data-detail-score]");
+        const scoreLabelEl = document.querySelector("[data-detail-score-label]");
+        
+        if (scoreEl) {
+            scoreEl.textContent = `${scoreValue}%`;
+            scoreEl.style.color = scoreColor;
+        }
+        if (scoreLabelEl) {
+            scoreLabelEl.textContent = scoreLabel;
+            scoreLabelEl.style.background = scoreColor;
+            // Adjust text color for better contrast on lime green
+            scoreLabelEl.style.color = (scoreColor === "#cbff12") ? "#101321" : "#fff";
+        }
+
+        // Quick Fit meters from backend or defaults
+        const s = subScores || { academic: 85, language: 80, budget: 90 };
+        
+        const updateMeter = (id, val) => {
+            const label = document.querySelector(`[data-meter-${id}-label]`);
+            const bar = document.querySelector(`[data-meter-${id}]`);
+            if (label && bar) {
+                label.textContent = `${val}%`;
+                bar.style.width = `${val}%`;
+                
+                // Dynamic color for bars
+                let barColor = "#cbff12";
+                if (val < 60) barColor = "#ff7675";
+                else if (val < 80) barColor = "#f59e0b";
+                
+                bar.style.background = barColor;
+            }
+        };
+
+        updateMeter("academic", s.academic);
+        updateMeter("language", s.language);
+        updateMeter("budget", s.budget);
+        
         document.querySelector("[data-detail-deadline]").textContent = item.deadline;
         document.querySelector("[data-detail-degree]").textContent = item.degree;
         document.querySelector("[data-detail-field]").textContent = item.field_of_study;
         document.querySelector("[data-detail-finance]").textContent = item.financial_coverage;
-        document.querySelector("[data-detail-official-link]").href = item.official_link;
-        document.querySelector("[data-detail-note]").textContent = item.requirements?.language || "Rəsmi səhifədə bütün müraciət qaydaları verilir.";
-        document.querySelector("[data-detail-fit-note]").textContent = `${item.program_name} üçün əsas tələblər: ${item.requirements?.min_gpa || "GPA ayrıca göstərilmir"} və ${item.requirements?.language || "dil şərti rəsmi səhifədə yoxlanmalıdır"}.`;
+        document.querySelector("[data-detail-official-link]").href = item.official_link || "#";
+        document.querySelector("[data-detail-note]").textContent = item.requirements?.language || (lang === 'en' ? "Official application rules apply." : "Rəsmi səhifədə bütün müraciət qaydaları verilir.");
+        document.querySelector("[data-detail-fit-note]").textContent = `${item.program_name}. ${lang === 'en' ? 'Requirements' : 'Tələblər'}: ${item.requirements?.min_gpa || "GPA N/A"} & ${item.requirements?.language || "Language N/A"}.`;
     } catch (error) {
         console.error("Failed to load program detail", error);
-        titleNode.textContent = "Detallar yüklənmədi";
-        document.querySelector("[data-detail-overview]").textContent = "Bu proqram üçün məlumat yüklənə bilmədi.";
+        titleNode.textContent = lang === 'en' ? "Failed to load" : "Yüklənmədi";
     }
+}
+
+function calculateDetailedMatchScores(program, profile) {
+    let acad = 70;
+    let lang = 75;
+    let budget = 80;
+
+    // Academic Fit (Field + GPA)
+    const pField = String(profile.field || "").toLowerCase();
+    const rField = String(program.field_of_study || "").toLowerCase();
+    if (pField && rField && (pField.includes(rField) || rField.includes(pField))) acad += 20;
+    
+    const pGpa = parseFloat(profile.gpa || 0);
+    if (pGpa >= 90) acad += 8;
+    else if (pGpa >= 80) acad += 4;
+
+    // Language Fit (Language sertifikatı)
+    const pLang = String(profile.language || "").toLowerCase();
+    if (pLang.includes("ielts") || pLang.includes("toefl")) lang += 15;
+    if (pLang.includes("7") || pLang.includes("8")) lang += 8;
+
+    // Budget Fit
+    const pBudget = String(profile.budget || "").toLowerCase();
+    if (pBudget.includes("15000") || pBudget.includes("20000")) budget += 15;
+    
+    return {
+        academic: Math.min(98, acad),
+        language: Math.min(98, lang),
+        budget: Math.min(98, budget)
+    };
 }
 
 async function updateProgramsInsight(query) {
@@ -921,13 +1111,13 @@ async function setupProgramsPage() {
         }
 
         try {
-            let programs = await fetchJson(`/api/programs?${query.toString()}`);
+            let programs = await fetchJson(`/api/programs?${query.toString()}`, { headers: getAuthHeaders() });
             let fallbackQuery = "";
 
             if (!programs.length && searchValue) {
                 const relaxedQuery = new URLSearchParams(query);
                 relaxedQuery.delete("q");
-                programs = await fetchJson(`/api/programs?${relaxedQuery.toString()}`);
+                programs = await fetchJson(`/api/programs?${relaxedQuery.toString()}`, { headers: getAuthHeaders() });
                 fallbackQuery = searchValue;
             }
 

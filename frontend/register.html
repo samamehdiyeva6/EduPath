@@ -30,7 +30,7 @@
                     </div>
                     <div class="form-group">
                         <label data-i18n="password">Şifrə</label>
-                        <input type="password" id="password" class="form-input" placeholder="••••••••" minlength="6" required>
+                        <input type="password" id="password" class="form-input" placeholder="••••••••" minlength="6" maxlength="72" required>
                     </div>
                 </div>
 
@@ -81,14 +81,15 @@
         document.getElementById('register-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             
+            const gpaValue = document.getElementById('gpa').value;
             const payload = {
                 email: document.getElementById('email').value,
                 password: document.getElementById('password').value,
-                gpa: parseFloat(document.getElementById('gpa').value),
-                language: document.getElementById('language').value,
-                field: document.getElementById('field').value,
-                targetCountries: document.getElementById('targetCountries').value,
-                budget: document.getElementById('budget').value
+                gpa: gpaValue ? parseFloat(gpaValue) : null,
+                language: document.getElementById('language').value || null,
+                field: document.getElementById('field').value || null,
+                targetCountries: document.getElementById('targetCountries').value || null,
+                budget: document.getElementById('budget').value || null
             };
             
             try {
@@ -99,11 +100,21 @@
                 });
                 
                 if (response.ok) {
-                    alert('Qeydiyyat uğurlu! İndi giriş edə bilərsiniz.');
-                    window.location.href = 'login';
+                    const data = await response.json();
+                    localStorage.setItem('token', data.access_token);
+                    window.location.href = 'index';
                 } else {
                     const err = await response.json();
-                    alert(err.detail || 'Qeydiyyat uğursuz oldu');
+                    console.error('Registration failed details:', err);
+                    let msg = 'Qeydiyyat uğursuz oldu';
+                    if (err.detail) {
+                        if (Array.isArray(err.detail)) {
+                            msg = err.detail.map(d => `${d.loc[d.loc.length-1]}: ${d.msg}`).join('\n');
+                        } else {
+                            msg = err.detail;
+                        }
+                    }
+                    alert(msg);
                 }
             } catch (error) {
                 console.error('Register error:', error);
