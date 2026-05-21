@@ -25,7 +25,7 @@ from jose import JWTError, jwt
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", ".env"))
 
 PORT = int(os.getenv("PORT", 3000))
-HOST = os.getenv("HOST", "127.0.0.1")
+HOST = os.getenv("HOST", "0.0.0.0")
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FRONTEND_DIR = os.path.join(ROOT_DIR, "frontend")
 DATA_PATH = os.path.join(ROOT_DIR, "data.json")
@@ -1219,4 +1219,4 @@ async def serve_static(request: Request, path: str):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host=HOST, port=PORT)
+    uvicorn.run(app, host="0.0.0.0", port=PORT)
