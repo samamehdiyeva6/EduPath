@@ -404,10 +404,9 @@ async function postJson(url, payload, options = {}) {
 }
 
 function getScoreColor(score) {
-    if (score >= 85) return "#cbff12"; // Lime green
-    if (score >= 70) return "#f59e0b"; // Orange/Yellow
-    if (score >= 50) return "#3498db"; // Blue
-    return "#ff7675"; // Red
+    if (score >= 70) return "#22c55e"; // Yüksək uyğunluq - parlaq yaşıl
+    if (score >= 40) return "#f59e0b"; // Orta uyğunluq - narıncı
+    return "#fca5a5"; // Aşağı uyğunluq - açıq soft qırmızı
 }
 
 function escapeHtml(value) {
@@ -963,18 +962,15 @@ async function setupProgramDetailPage() {
         let scoreLabel = "";
         let scoreColor = "";
         
-        if (scoreValue >= 85) {
+        if (scoreValue >= 70) {
             scoreLabel = lang === 'en' ? "Strong match" : "Güclü uyğunluq";
-            scoreColor = "#cbff12"; // Lime green
-        } else if (scoreValue >= 70) {
-            scoreLabel = lang === 'en' ? "Good match" : "Yaxşı uyğunluq";
-            scoreColor = "#f59e0b"; // Orange/Yellow
-        } else if (scoreValue >= 50) {
+            scoreColor = "#22c55e"; // Parlaq yaşıl (high >70%)
+        } else if (scoreValue >= 40) {
             scoreLabel = lang === 'en' ? "Fair match" : "Orta uyğunluq";
-            scoreColor = "#3498db"; // Blue
+            scoreColor = "#f59e0b"; // Narıncı (medium 40-70%)
         } else {
             scoreLabel = lang === 'en' ? "Low match" : "Aşağı uyğunluq";
-            scoreColor = "#ff7675"; // Red
+            scoreColor = "#fca5a5"; // Soft açıq qırmızı (low <40%)
         }
 
         const scoreEl = document.querySelector("[data-detail-score]");
@@ -983,12 +979,14 @@ async function setupProgramDetailPage() {
         if (scoreEl) {
             scoreEl.textContent = `${scoreValue}%`;
             scoreEl.style.color = scoreColor;
+            scoreEl.style.fontWeight = "700";
         }
         if (scoreLabelEl) {
             scoreLabelEl.textContent = scoreLabel;
             scoreLabelEl.style.background = scoreColor;
-            // Adjust text color for better contrast on lime green
-            scoreLabelEl.style.color = (scoreColor === "#cbff12") ? "#101321" : "#fff";
+            // Adjust text color for better contrast on green
+            scoreLabelEl.style.color = (scoreColor === "#22c55e") ? "#fff" : "#fff";
+            scoreLabelEl.style.fontWeight = "600";
         }
 
         // Quick Fit meters from backend or defaults
@@ -1001,10 +999,10 @@ async function setupProgramDetailPage() {
                 label.textContent = `${val}%`;
                 bar.style.width = `${val}%`;
                 
-                // Dynamic color for bars
-                let barColor = "#cbff12";
-                if (val < 60) barColor = "#ff7675";
-                else if (val < 80) barColor = "#f59e0b";
+                // Dynamic color for bars - yeni rəng sistemi
+                let barColor = "#22c55e"; // Yaşıl (>=70)
+                if (val < 40) barColor = "#fca5a5"; // Soft qırmızı
+                else if (val < 70) barColor = "#f59e0b"; // Narıncı
                 
                 bar.style.background = barColor;
             }

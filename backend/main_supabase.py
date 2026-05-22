@@ -516,7 +516,6 @@ async def generate_openrouter_text(prompt: str, model: str = None) -> Optional[s
     model_name = model or OPENROUTER_MODEL
     
     try:
-        print(f"DEBUG: Calling OpenRouter API ({model_name})...")
         async with httpx.AsyncClient(timeout=60.0) as client:
             response = await client.post(
                 "https://openrouter.ai/api/v1/chat/completions",
@@ -540,19 +539,10 @@ async def generate_openrouter_text(prompt: str, model: str = None) -> Optional[s
             if response.status_code == 200:
                 data = response.json()
                 text = data['choices'][0]['message']['content']
-                print(f"DEBUG: OpenRouter API ({model_name}) success - got {len(text)} chars")
                 return text
-            elif response.status_code == 401:
-                print(f"DEBUG: OpenRouter API key invalid (401)")
-                return None
-            elif response.status_code == 429:
-                print(f"DEBUG: OpenRouter API rate limited (429)")
-                return None
             else:
-                print(f"DEBUG: OpenRouter API failed: {response.status_code} - {response.text[:200]}")
                 return None
-    except Exception as e:
-        print(f"DEBUG: OpenRouter API error: {str(e)}")
+    except Exception:
         return None
 
 
@@ -583,10 +573,12 @@ async def generate_ai_text(prompt: str, lang: str = "az") -> Optional[str]:
 
 @app.post("/auth/register")
 async def register(data: RegisterSchema, conn: asyncpg.Connection = Depends(get_db)):
-    print(f"DEBUG: Registration attempt for: {data.email}")
+    # Normalize email to lowercase
+    email = data.email.lower().strip()
+    print(f"DEBUG: Registration attempt for: {email}")
     try:
         # Check if email exists
-        existing = await conn.fetchrow("SELECT id FROM users WHERE email = $1", data.email)
+        existing = await conn.fetchrow("SELECT id FROM users WHERE email = $1", email)
         if existing:
             raise HTTPException(status_code=400, detail="Bu email artıq qeydiyyatdan keçib.")
         
@@ -596,7 +588,7 @@ async def register(data: RegisterSchema, conn: asyncpg.Connection = Depends(get_
         # Insert user
         user_id = await conn.fetchval(
             "INSERT INTO users (email, hashed_password) VALUES ($1, $2) RETURNING id",
-            data.email, hashed_password
+            email, hashed_password
         )
         
         # Insert profile
@@ -606,8 +598,8 @@ async def register(data: RegisterSchema, conn: asyncpg.Connection = Depends(get_
             user_id, data.gpa, data.language, data.field, data.targetCountries, data.budget
         )
         
-        print(f"DEBUG: User {data.email} registered successfully with ID {user_id}")
-        access_token = create_access_token(data={"sub": data.email})
+        print(f"DEBUG: User {email} registered successfully with ID {user_id}")
+        access_token = create_access_token(data={"sub": email})
         return {"status": "ok", "access_token": access_token}
         
     except HTTPException:
@@ -618,10 +610,24 @@ async def register(data: RegisterSchema, conn: asyncpg.Connection = Depends(get_
 
 @app.post("/auth/login")
 async def login(form_data: OAuth2PasswordRequestForm = Depends(), conn: asyncpg.Connection = Depends(get_db)):
-    # Get user by email
-    row = await conn.fetchrow("SELECT id, email, hashed_password FROM users WHERE email = $1", form_data.username)
+    print(f"DEBUG: Login attempt - username: {form_data.username}")
     
-    if not row or not verify_password(form_data.password, row["hashed_password"]):
+    # Normalize email to lowercase
+    email = form_data.username.lower().strip()
+    print(f"DEBUG: Looking up email: {email}")
+    
+    # Get user by email
+    row = await conn.fetchrow("SELECT id, email, hashed_password FROM users WHERE email = $1", email)
+    
+    if not row:
+        print(f"DEBUG: User not found: {email}")
+        raise HTTPException(status_code=400, detail="Incorrect email or password")
+    
+    print(f"DEBUG: User found, stored hash: {row['hashed_password'][:30]}...")
+    print(f"DEBUG: Checking password (length: {len(form_data.password)})")
+    password_valid = verify_password(form_data.password, row["hashed_password"])
+    print(f"DEBUG: Password valid: {password_valid}")
+    if not password_valid:
         raise HTTPException(status_code=400, detail="Incorrect email or password")
     
     access_token = create_access_token(data={"sub": row["email"]})

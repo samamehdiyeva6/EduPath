@@ -4,9 +4,10 @@
   "private": true,
   "description": "EduPath AZ backend and frontend integration",
   "scripts": {
-    "start": "node backend/app.js",
+    "start": "python3 backend/main_supabase.py",
     "fastapi": "python3 backend/main.py",
-    "supabase": "python3 backend/main_supabase.py"
+    "supabase": "python3 backend/main_supabase.py",
+    "node": "node backend/app.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

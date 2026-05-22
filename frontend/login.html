@@ -9,6 +9,75 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Error Popup Styles */
+        .error-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ff7675;
+            color: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(255, 118, 117, 0.4);
+            max-width: 350px;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            font-family: 'Manrope', sans-serif;
+        }
+        .error-popup.show {
+            transform: translateX(0);
+        }
+        .error-popup.success {
+            background: #22c55e;
+            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4);
+        }
+        .error-popup-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .error-popup-header i {
+            font-size: 18px;
+        }
+        .error-popup-body {
+            font-size: 14px;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+        .error-popup-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            opacity: 0.7;
+            font-size: 16px;
+        }
+        .error-popup-close:hover {
+            opacity: 1;
+        }
+        
+        /* Form validation errors */
+        .field-error {
+            color: #ff7675;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+        .field-error.show {
+            display: block;
+        }
+        .form-input.error {
+            border-color: #ff7675 !important;
+            background: rgba(255, 118, 117, 0.05);
+        }
+    </style>
 </head>
 <body>
     <div class="auth-page">
@@ -22,16 +91,28 @@
                 <p class="auth-subtitle" data-i18n="auth_required_desc">AI analiz üçün hesabınıza daxil olun.</p>
             </div>
 
+            <!-- Error Popup -->
+            <div id="error-popup" class="error-popup">
+                <button class="error-popup-close" onclick="hideError()"><i class="fa-solid fa-times"></i></button>
+                <div class="error-popup-header">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="error-title">Xəta</span>
+                </div>
+                <div class="error-popup-body" id="error-message"></div>
+            </div>
+
             <form class="auth-form" id="login-form">
                 <div class="form-group">
                     <label data-i18n="email">Email</label>
                     <input type="email" id="email" class="form-input" placeholder="nümunə@mail.com" required>
+                    <div class="field-error" id="email-error">Düzgün email daxil edin</div>
                 </div>
                 <div class="form-group">
                     <label data-i18n="password">Şifrə</label>
                     <input type="password" id="password" class="form-input" placeholder="••••••••" maxlength="72" required>
+                    <div class="field-error" id="password-error">Şifrə daxil edin</div>
                 </div>
-                <button type="submit" class="btn btn-primary btn-xl">
+                <button type="submit" class="btn btn-primary btn-xl" id="submit-btn">
                     <span data-i18n="login_btn">Giriş Et</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
@@ -49,9 +130,121 @@
     <script src="js/i18n.js"></script>
     <script src="js/main.js"></script>
     <script>
+        const lang = localStorage.getItem("lang") || "az";
+        
+        // Error popup functions
+        function showError(message, title, isSuccess = false) {
+            const popup = document.getElementById('error-popup');
+            const titleEl = document.getElementById('error-title');
+            const msgEl = document.getElementById('error-message');
+            const iconEl = popup.querySelector('.error-popup-header i');
+            
+            titleEl.textContent = title || (isSuccess ? (lang === 'en' ? 'Success' : 'Uğurlu') : (lang === 'en' ? 'Error' : 'Xəta'));
+            msgEl.textContent = message;
+            
+            if (isSuccess) {
+                popup.classList.add('success');
+                iconEl.className = 'fa-solid fa-circle-check';
+            } else {
+                popup.classList.remove('success');
+                iconEl.className = 'fa-solid fa-circle-exclamation';
+            }
+            
+            popup.classList.add('show');
+            setTimeout(() => hideError(), isSuccess ? 5000 : 8000);
+        }
+        
+        function hideError() {
+            document.getElementById('error-popup').classList.remove('show');
+        }
+        
+        // Field validation
+        function clearErrors() {
+            document.querySelectorAll('.field-error').forEach(el => {
+                el.classList.remove('show');
+                // Reset default messages
+                const fieldId = el.id.replace('-error', '');
+                const defaults = {
+                    'email-error': lang === 'en' ? 'Please enter a valid email' : 'Düzgün email daxil edin',
+                    'password-error': lang === 'en' ? 'Please enter your password' : 'Şifrə daxil edin'
+                };
+                if (defaults[el.id]) {
+                    el.textContent = defaults[el.id];
+                }
+            });
+            document.querySelectorAll('.form-input').forEach(el => el.classList.remove('error'));
+        }
+        
+        function showFieldError(fieldId, show = true) {
+            const field = document.getElementById(fieldId);
+            const error = document.getElementById(fieldId + '-error');
+            if (field && error) {
+                if (show) {
+                    field.classList.add('error');
+                    error.classList.add('show');
+                } else {
+                    field.classList.remove('error');
+                    error.classList.remove('show');
+                }
+            }
+        }
+        
+        function showFieldErrorWithMessage(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const error = document.getElementById(fieldId + '-error');
+            if (field && error) {
+                field.classList.add('error');
+                error.textContent = message;
+                error.classList.add('show');
+            }
+        }
+        
+        // Validate form
+        function validateForm() {
+            clearErrors();
+            let isValid = true;
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailRegex.test(email)) {
+                showFieldError('email', true);
+                isValid = false;
+            }
+            
+            // Password validation
+            if (!password) {
+                showFieldError('password', true);
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                const msg = lang === 'en' 
+                    ? 'Please fill in all required fields'
+                    : 'Zəhmət olmasa, bütün sahələri doldurun';
+                showError(msg, null, false);
+            }
+            
+            return isValid;
+        }
+        
+        // Form submission
         document.getElementById('login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const email = document.getElementById('email').value;
+            
+            // Client-side validation
+            if (!validateForm()) {
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ' + (lang === 'en' ? 'Loading...' : 'Yoxlanılır...');
+            
+            const email = document.getElementById('email').value.trim();
             const password = document.getElementById('password').value;
             
             const formData = new FormData();
@@ -69,13 +262,63 @@
                     localStorage.setItem('token', data.access_token);
                     window.location.href = 'assistant';
                 } else {
-                    const err = await response.json();
-                    alert(err.detail || 'Giriş uğursuz oldu');
+                    clearErrors();
+                    const data = await response.json();
+                    
+                    // Server xətalarını gözəl göstər
+                    let errorMsg = '';
+                    let errorTitle = lang === 'en' ? 'Login Failed' : 'Giriş Uğursuz Oldu';
+                    
+                    if (data.detail) {
+                        if (typeof data.detail === 'string') {
+                            errorMsg = data.detail;
+                        } else if (Array.isArray(data.detail)) {
+                            errorMsg = data.detail.map(err => {
+                                const field = err.loc ? err.loc[err.loc.length - 1] : 'field';
+                                return `• ${field}: ${err.msg}`;
+                            }).join('\n');
+                        } else {
+                            errorMsg = JSON.stringify(data.detail);
+                        }
+                    } else if (data.message) {
+                        errorMsg = data.message;
+                    } else {
+                        errorMsg = lang === 'en' 
+                            ? 'Incorrect email or password'
+                            : 'Yanlış email və ya şifrə';
+                    }
+                    
+                    // Email və ya şifrə səhvdisə hər ikisini qırmızı et
+                    if (errorMsg.toLowerCase().includes('incorrect') || 
+                        errorMsg.toLowerCase().includes('yanlış') ||
+                        errorMsg.toLowerCase().includes('invalid')) {
+                        showFieldError('email', true);
+                        document.getElementById('email-error').textContent = errorMsg;
+                        showFieldError('password', true);
+                    }
+                    
+                    showError(errorMsg, errorTitle, false);
                 }
             } catch (error) {
                 console.error('Login error:', error);
-                alert('Xəta baş verdi');
+                showError(
+                    lang === 'en' ? 'Network error. Please try again.' : 'Şəbəkə xətası. Zəhmət olmasa yenidən cəhd edin.',
+                    lang === 'en' ? 'Connection Error' : 'Bağlantı Xətası',
+                    false
+                );
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
             }
+        });
+        
+        // Real-time validation on input
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+                const errorEl = document.getElementById(this.id + '-error');
+                if (errorEl) errorEl.classList.remove('show');
+            });
         });
     </script>
 </body>
